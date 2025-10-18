@@ -109,4 +109,23 @@
   .text-gray-400 {
     color: #6b7280 !important; /* Darker gray for better contrast */
   }
+  
+  /* Force all text elements to have good contrast */
+  h1, h2, h3, h4, h5, h6 {
+    color: #111827 !important; /* Very dark gray for headings */
+  }
+  
+  p, span, div {
+    color: #374151 !important; /* Dark gray for body text */
+  }
+  
+  /* Override any light text classes */
+  .text-gray-300, .text-gray-400, .text-gray-500, .text-gray-600 {
+    color: #374151 !important;
+  }
+  
+  /* Ensure main title is always visible */
+  .font-heading {
+    color: #111827 !important;
+  }
 }

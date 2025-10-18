@@ -7,17 +7,14 @@ import Link from 'next/link'
 import Image from 'next/image'
 
 function getImagePath(imagePath: string): string {
-  // For subfolder images, we need to handle basePath manually
-  if (imagePath.startsWith('/education/') || imagePath.startsWith('/articles/')) {
-    // Check if we're on GitHub Pages by looking at the current URL
-    if (typeof window !== 'undefined') {
-      const isGitHubPages = window.location.hostname === 'nmohammi.github.io' || window.location.pathname.startsWith('/portfolio');
-      return `${isGitHubPages ? '/portfolio' : ''}${imagePath}`;
-    }
-    // Fallback for SSR - assume GitHub Pages
-    return `/portfolio${imagePath}`;
+  // For all images, we need to handle basePath manually
+  // Check if we're on GitHub Pages by looking at the current URL
+  if (typeof window !== 'undefined') {
+    const isGitHubPages = window.location.hostname === 'nmohammi.github.io' || window.location.pathname.startsWith('/portfolio');
+    return `${isGitHubPages ? '/portfolio' : ''}${imagePath}`;
   }
-  return imagePath;
+  // Fallback for SSR - assume GitHub Pages
+  return `/portfolio${imagePath}`;
 }
 
 export default function ProjectsPage() {

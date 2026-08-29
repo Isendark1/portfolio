@@ -11,6 +11,11 @@ export const frenchContent = {
     skipToContentLabel: "Aller au contenu",
     openMenuLabel: "Ouvrir le menu",
     closeMenuLabel: "Fermer le menu",
+    themeLabels: {
+      useSystem: "Utiliser le thème du système",
+      useLight: "Utiliser le thème clair",
+      useDark: "Utiliser le thème sombre",
+    },
     homeLabel: "Accueil",
     items: [
       { label: "Réalisations", href: "/work" },

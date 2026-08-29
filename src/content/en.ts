@@ -11,6 +11,11 @@ export const englishContent = {
     skipToContentLabel: "Skip to content",
     openMenuLabel: "Open menu",
     closeMenuLabel: "Close menu",
+    themeLabels: {
+      useSystem: "Use system theme",
+      useLight: "Use light theme",
+      useDark: "Use dark theme",
+    },
     homeLabel: "Home",
     items: [
       { label: "Work", href: "/work" },

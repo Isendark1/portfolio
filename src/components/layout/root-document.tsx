@@ -4,6 +4,9 @@ import { ThemeProvider } from "next-themes"
 import { getContent, type Locale } from "@/content"
 import { Toaster } from "@/components/ui/sonner"
 
+import { SiteFooter } from "./site-footer"
+import { SiteHeader } from "./site-header"
+
 const displayFont = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-display",
@@ -25,7 +28,7 @@ type RootDocumentProps = {
 }
 
 export function RootDocument({ locale, children }: RootDocumentProps) {
-  const { navigation } = getContent(locale)
+  const content = getContent(locale)
 
   return (
     <html lang={locale} suppressHydrationWarning>
@@ -37,9 +40,11 @@ export function RootDocument({ locale, children }: RootDocumentProps) {
             href="#main-content"
             className="sr-only rounded-md bg-background px-4 py-3 text-foreground focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:ring-2 focus:ring-ring focus:ring-offset-2"
           >
-            {navigation.skipToContentLabel}
+            {content.navigation.skipToContentLabel}
           </a>
+          <SiteHeader locale={locale} navigation={content.navigation} />
           <main id="main-content">{children}</main>
+          <SiteFooter locale={locale} content={content} />
           <Toaster />
         </ThemeProvider>
       </body>

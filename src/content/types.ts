@@ -10,6 +10,11 @@ export type NavigationContent = {
   skipToContentLabel: string
   openMenuLabel: string
   closeMenuLabel: string
+  themeLabels: {
+    useSystem: string
+    useLight: string
+    useDark: string
+  }
   homeLabel: string
   items: NavigationItem[]
 }

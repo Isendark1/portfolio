@@ -7,6 +7,7 @@ export type NavigationItem = {
 
 export type NavigationContent = {
   primaryLabel: string
+  skipToContentLabel: string
   openMenuLabel: string
   closeMenuLabel: string
   homeLabel: string

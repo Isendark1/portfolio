@@ -1,0 +1,48 @@
+import { DM_Sans, JetBrains_Mono, Space_Grotesk } from "next/font/google"
+import { ThemeProvider } from "next-themes"
+
+import { getContent, type Locale } from "@/content"
+import { Toaster } from "@/components/ui/sonner"
+
+const displayFont = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-display",
+})
+
+const bodyFont = DM_Sans({
+  subsets: ["latin"],
+  variable: "--font-body",
+})
+
+const monoFont = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+})
+
+type RootDocumentProps = {
+  locale: Locale
+  children: React.ReactNode
+}
+
+export function RootDocument({ locale, children }: RootDocumentProps) {
+  const { navigation } = getContent(locale)
+
+  return (
+    <html lang={locale} suppressHydrationWarning>
+      <body
+        className={`${displayFont.variable} ${bodyFont.variable} ${monoFont.variable} font-body`}
+      >
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          <a
+            href="#main-content"
+            className="sr-only rounded-md bg-background px-4 py-3 text-foreground focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:ring-2 focus:ring-ring focus:ring-offset-2"
+          >
+            {navigation.skipToContentLabel}
+          </a>
+          <main id="main-content">{children}</main>
+          <Toaster />
+        </ThemeProvider>
+      </body>
+    </html>
+  )
+}

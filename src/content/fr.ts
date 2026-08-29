@@ -8,6 +8,7 @@ export const frenchContent = {
   },
   navigation: {
     primaryLabel: "Navigation principale",
+    skipToContentLabel: "Aller au contenu",
     openMenuLabel: "Ouvrir le menu",
     closeMenuLabel: "Fermer le menu",
     homeLabel: "Accueil",

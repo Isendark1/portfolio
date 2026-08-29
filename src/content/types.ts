@@ -205,7 +205,16 @@ export type PortfolioContent = {
   labs: LabProject[]
   pages: {
     home: HomePageCopy
-    work: PageCopy & { labsTitle: string }
+    work: PageCopy & {
+      labsTitle: string
+      contextLabel: string
+      challengeLabel: string
+      roleLabel: string
+      solutionLabel: string
+      highlightsLabel: string
+      outcomesLabel: string
+      technologiesLabel: string
+    }
     experience: PageCopy & { detailsLabel: string }
     about: PageCopy & {
       approachTitle: string

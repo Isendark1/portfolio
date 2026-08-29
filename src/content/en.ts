@@ -669,6 +669,13 @@ export const englishContent = {
       introduction:
         "Selected production work spanning AI products, semantic search, agentic interfaces and cloud data platforms.",
       labsTitle: "Labs and earlier explorations",
+      contextLabel: "Context",
+      challengeLabel: "Problem",
+      roleLabel: "Role",
+      solutionLabel: "Solution",
+      highlightsLabel: "Highlights",
+      outcomesLabel: "Outcomes",
+      technologiesLabel: "Technologies",
     },
     experience: {
       eyebrow: "Experience",

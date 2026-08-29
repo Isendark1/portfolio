@@ -669,6 +669,13 @@ export const frenchContent = {
       introduction:
         "Une sélection de produits IA, recherche sémantique, interfaces agentiques et plateformes data cloud en production.",
       labsTitle: "Labs et explorations antérieures",
+      contextLabel: "Contexte",
+      challengeLabel: "Problème",
+      roleLabel: "Rôle",
+      solutionLabel: "Solution",
+      highlightsLabel: "Points clés",
+      outcomesLabel: "Résultats",
+      technologiesLabel: "Technologies",
     },
     experience: {
       eyebrow: "Expérience",

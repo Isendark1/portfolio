@@ -93,7 +93,7 @@ export const TestimonialCard: React.FC<TestimonialCardProps> = ({ project }) => 
             )}
             
             <blockquote className="text-gray-700 italic mb-4 leading-relaxed">
-              "{project.testimonial.text}"
+              &ldquo;{project.testimonial.text}&rdquo;
             </blockquote>
             
             <div className="flex items-center justify-between">

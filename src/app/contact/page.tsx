@@ -106,11 +106,11 @@ export default function ContactPage() {
         <div className="container text-center">
           <div className="max-w-4xl mx-auto">
             <h1 className="text-5xl md:text-7xl font-bold text-gray-900 mb-6">
-              Let's <span className="text-primary-600">Connect</span>
+              Let&apos;s <span className="text-primary-600">Connect</span>
             </h1>
             <div className="w-24 h-1 bg-gradient-to-r from-primary-500 to-primary-700 mx-auto mb-8 rounded-full"></div>
             <p className="text-xl md:text-2xl text-gray-600 mb-8 max-w-2xl mx-auto">
-              Ready to discuss your next AI project or data challenge? Let's talk about how we can work together.
+              Ready to discuss your next AI project or data challenge? Let&apos;s talk about how we can work together.
             </p>
           </div>
         </div>
@@ -127,7 +127,7 @@ export default function ContactPage() {
             {/* Contact Information */}
             <div>
               <div className="bg-gradient-to-br from-white to-gray-50 rounded-3xl p-8 shadow-lg border border-gray-100">
-                <h3 className="text-3xl font-bold text-gray-900 mb-8">Let's stay in touch</h3>
+                <h3 className="text-3xl font-bold text-gray-900 mb-8">Let&apos;s stay in touch</h3>
                 
                 <div className="space-y-8">
                   <div className="flex items-center group">

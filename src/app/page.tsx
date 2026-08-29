@@ -195,7 +195,7 @@ export default function Home() {
                 </p>
 
                 <p className="text-base sm:text-lg text-gray-600 mb-4 leading-relaxed text-justify">
-                  Over the past two years, I've built a diverse professional profile by working across multiple industries — from the public sector and research laboratories to banking institutions, French Tech 120 startups, and freelance collaborations spanning healthcare, insurance, and accounting. Through freelancing, I've had the chance to work closely with clients on real business challenges, and I'm proud to have received positive feedback for delivering solutions that are both practical and impactful.
+                  Over the past two years, I&apos;ve built a diverse professional profile by working across multiple industries — from the public sector and research laboratories to banking institutions, French Tech 120 startups, and freelance collaborations spanning healthcare, insurance, and accounting. Through freelancing, I&apos;ve had the chance to work closely with clients on real business challenges, and I&apos;m proud to have received positive feedback for delivering solutions that are both practical and impactful.
                 </p>
 
                 <p className="text-base sm:text-lg text-gray-600 mb-4 leading-relaxed text-justify">
@@ -203,7 +203,7 @@ export default function Home() {
                 </p>
 
                 <p className="text-base sm:text-lg text-gray-600 mb-6 leading-relaxed text-justify">
-                  Beyond my technical work, I'm passionate about knowledge sharing and regularly contribute to the community through technical articles on Medium, where I explore topics from data engineering best practices to the latest in generative AI.
+                  Beyond my technical work, I&apos;m passionate about knowledge sharing and regularly contribute to the community through technical articles on Medium, where I explore topics from data engineering best practices to the latest in generative AI.
                 </p>
 
                 <p className="text-base sm:text-lg text-gray-600 leading-relaxed text-justify">
@@ -633,7 +633,7 @@ export default function Home() {
                   
                   {/* Testimonial */}
                   <blockquote className="text-gray-600 italic text-sm mb-4 leading-relaxed">
-                    "{project.testimonial.text.substring(0, 120)}..."
+                    &ldquo;{project.testimonial.text.substring(0, 120)}...&rdquo;
                   </blockquote>
                   
                   {/* Client Info */}
@@ -1058,7 +1058,7 @@ export default function Home() {
             {/* Contact Information */}
             <div>
               <div className="bg-gradient-to-br from-white to-gray-50 rounded-3xl p-8 shadow-lg border border-gray-100">
-                <h3 className="text-3xl font-bold text-gray-900 mb-8">Let's stay in touch</h3>
+                <h3 className="text-3xl font-bold text-gray-900 mb-8">Let&apos;s stay in touch</h3>
                 
                 <div className="space-y-8">
                   <div className="flex items-center group">

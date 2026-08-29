@@ -11,12 +11,14 @@ The site must present Nasrallah as a hands-on Data & AI Lead who can define a ro
 
 ## Sources of truth
 
-Content must be derived from the two CVs in the repository:
+Professional titles, dates, biography and mission descriptions must be derived from the two CVs in the repository:
 
 - `CV_NASRALLAH_Anglais.pdf` is the source of truth for English titles and copy;
 - `CV_NASRALLAH_FRANCAIS.pdf` is the source of truth for French titles and copy.
 
-Public LinkedIn and Malt information may be used only to corroborate facts. When sources disagree, the CVs take precedence. No metric may be shown unless it appears in one of the CVs or is explicitly approved by Nasrallah.
+The existing portfolio is a complementary source for material that a concise CV does not normally contain: client and manager testimonials, detailed education coursework, certification credentials and links, article metadata, project links and approved media. Public LinkedIn, certification providers, GitHub, Medium and Malt may corroborate or enrich that supplementary material.
+
+When sources disagree about a role, date or professional mission, the CVs take precedence. Supplementary content must retain its source and must be omitted when it cannot be reasonably verified. Metrics may be shown when they appear in a CV, in an approved testimonial or project record, or are explicitly approved by Nasrallah.
 
 ## Success criteria
 
@@ -75,10 +77,11 @@ The homepage is a focused introduction, not a duplicate of every internal page.
 1. **Hero** — role, proposition, concise introduction, portrait and two equal-weight conversion paths: `Hire me` and `Discuss a project`.
 2. **Evidence strip** — only CV-backed metrics: 6 AI products, 200,000+ CVs, 170+ MCP tools and 300+ industrialised tables.
 3. **Selected impact** — three featured case studies: AI staffing platform, Talent Search and matching, and MCP assistant.
-4. **Career snapshot** — progression from Data & AI Engineer to Data & AI Lead, with a link to the complete experience page.
-5. **Capabilities** — AI Products, Data Platforms and Technical Leadership.
-6. **Writing** — selected Medium articles.
-7. **Final conversion section** — two clearly labelled contact paths for permanent roles and freelance projects.
+4. **Testimonials** — two sourced recommendations already present in the portfolio, presented with author, role and source.
+5. **Career snapshot** — progression from Data & AI Engineer to Data & AI Lead, with a link to the complete experience page.
+6. **Capabilities** — AI Products, Data Platforms and Technical Leadership.
+7. **Writing** — selected Medium articles.
+8. **Final conversion section** — two clearly labelled contact paths for permanent roles and freelance projects.
 
 ### Work
 
@@ -115,7 +118,7 @@ Each entry initially exposes four or five high-value achievements. Further CV-ba
 
 ### About
 
-About combines the concise professional biography, working approach, education, certifications, languages and a curated skills matrix. It replaces the current oversized certification and education pages. Skills are grouped by capability rather than shown as an undifferentiated cloud of tools.
+About combines the concise professional biography, working approach, education, certifications, languages and a curated skills matrix. It replaces the current oversized certification and education pages without discarding their useful detail. Education entries may expose relevant coursework through progressive disclosure. Certification entries retain verified issuer, date, credential identifier and credential link when those details exist in the current portfolio or provider source. Skills are grouped by capability rather than shown as an undifferentiated cloud of tools.
 
 The English page links to the English CV; the French page links to the French CV.
 
@@ -242,6 +245,7 @@ Each route has localised title and description metadata. Add canonical and alter
 ## Error handling
 
 - Missing optional content hides the relevant block without leaving empty wrappers.
+- Testimonials retain their source attribution and are never rewritten into stronger claims than the original recommendation.
 - Missing images use a consistent fallback and retain meaningful alternative text.
 - Contact submission exposes pending, confirmed success and confirmed failure states.
 - A network error never produces a success message.
@@ -266,7 +270,7 @@ Implementation follows test-driven development for new behaviour. Verification i
 - responsive checks at 375, 768, 1024 and 1440 px;
 - light, dark and reduced-motion checks;
 - review of contrast, focus visibility and touch-target size;
-- content comparison against both CVs;
+- content comparison against both CVs and the approved supplementary portfolio sources;
 - confirmation that unsupported legacy metrics and duplicate headers have been removed.
 
 ## Out of scope
@@ -289,4 +293,3 @@ Implementation follows test-driven development for new behaviour. Verification i
 6. Replace legacy content and remove duplicated structures.
 7. Add metadata and structured data.
 8. Complete automated and responsive verification.
-

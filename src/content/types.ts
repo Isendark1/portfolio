@@ -136,6 +136,11 @@ export type LabProject = {
   url: string
 }
 
+export type Language = {
+  name: string
+  level: string
+}
+
 export type PageCopy = {
   eyebrow: string
   title: string
@@ -203,6 +208,7 @@ export type PortfolioContent = {
   certifications: Certification[]
   articles: Article[]
   labs: LabProject[]
+  languages: Language[]
   pages: {
     home: HomePageCopy
     work: PageCopy & {
@@ -222,6 +228,7 @@ export type PortfolioContent = {
       certificationsTitle: string
       languagesTitle: string
       courseworkLabel: string
+      approach: string[]
     }
     writing: PageCopy & { readLabel: string }
   }

@@ -635,6 +635,11 @@ export const englishContent = {
       url: "https://github.com/nmohammi/End-to-End-Chatbot-using-Python-and-Streamlit",
     },
   ],
+  languages: [
+    { name: "French", level: "Bilingual" },
+    { name: "English", level: "C2 — TOEIC 985/990" },
+    { name: "Arabic", level: "Native" },
+  ],
   pages: {
     home: {
       eyebrow: "Data products · Cloud platforms · Technical leadership",
@@ -694,6 +699,11 @@ export const englishContent = {
       certificationsTitle: "Certifications",
       languagesTitle: "Languages",
       courseworkLabel: "View relevant coursework",
+      approach: [
+        "Start from the business outcome and the data that can support it.",
+        "Industrialise platforms, APIs and observability before scaling models.",
+        "Align executives, sales, operations and engineering around one shared roadmap.",
+      ],
     },
     writing: {
       eyebrow: "Writing",

@@ -154,6 +154,14 @@ export type HomePageCopy = PageCopy & {
   writingLinkLabel: string
   finalTitle: string
   finalIntroduction: string
+  roleLabel: string
+  outcomeLabel: string
+  systemMap: {
+    platform: string
+    products: string
+    impact: string
+    summary: string
+  }
 }
 
 export type ContactIntent = "permanent" | "freelance"

@@ -653,6 +653,15 @@ export const englishContent = {
       finalTitle: "Choose the conversation that fits.",
       finalIntroduction:
         "I am open to Data & AI leadership roles and focused freelance engagements.",
+      roleLabel: "Role",
+      outcomeLabel: "Outcome",
+      systemMap: {
+        platform: "Data Platform",
+        products: "AI Products",
+        impact: "Business Impact",
+        summary:
+          "A reliable data platform powers AI products that create measurable business impact.",
+      },
     },
     work: {
       eyebrow: "Work",

@@ -653,6 +653,15 @@ export const frenchContent = {
       finalTitle: "Choisissez la conversation qui vous correspond.",
       finalIntroduction:
         "Je suis ouvert aux postes de leadership Data & IA et aux missions freelance ciblées.",
+      roleLabel: "Rôle",
+      outcomeLabel: "Résultat",
+      systemMap: {
+        platform: "Plateforme data",
+        products: "Produits IA",
+        impact: "Impact métier",
+        summary:
+          "Une plateforme data fiable alimente des produits IA qui créent un impact métier mesurable.",
+      },
     },
     work: {
       eyebrow: "Réalisations",

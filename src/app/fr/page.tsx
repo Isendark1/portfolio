@@ -1,5 +1,6 @@
-import { LocaleIntroduction } from "@/components/pages/locale-introduction"
+import { HomePage } from "@/components/pages/home-page"
+import { getContent } from "@/content"
 
 export default function FrenchHomePage() {
-  return <LocaleIntroduction locale="fr" />
+  return <HomePage locale="fr" content={getContent("fr")} />
 }

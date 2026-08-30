@@ -35,6 +35,12 @@ describe("experience page", () => {
     expect(screen.getByText("January 2026 — Present")).toBeInTheDocument()
     expect(screen.getByText("Data & AI Engineer")).toBeInTheDocument()
     expect(screen.getByText("March 2025 — December 2025")).toBeInTheDocument()
+    expect(
+      screen.getByText(/I lead the Data & AI roadmap at Opteamis/i),
+    ).toBeInTheDocument()
+    expect(
+      screen.queryByText(/Defined and managed a portfolio of six AI products/i),
+    ).not.toBeInTheDocument()
   })
 
   it("reveals additional achievements through a details button", async () => {

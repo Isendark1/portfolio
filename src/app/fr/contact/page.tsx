@@ -1,14 +1,15 @@
-import type { Metadata } from "next"
-
 import { ContactPage } from "@/components/pages/contact-page"
 import { getContent } from "@/content"
+import { pageMetadata } from "@/lib/seo"
 
 const content = getContent("fr")
 
-export const metadata: Metadata = {
-  title: content.contact.title,
-  description: content.contact.introduction,
-}
+export const metadata = pageMetadata(
+  "fr",
+  "/contact",
+  content.contact.title,
+  content.contact.introduction,
+)
 
 export default function FrenchContactPage() {
   return (

@@ -4,6 +4,7 @@ import { ThemeProvider } from "next-themes"
 import { getContent, type Locale } from "@/content"
 import { Toaster } from "@/components/ui/sonner"
 
+import { PersonJsonLd } from "./person-json-ld"
 import { SiteFooter } from "./site-footer"
 import { SiteHeader } from "./site-header"
 
@@ -42,6 +43,11 @@ export function RootDocument({ locale, children }: RootDocumentProps) {
           >
             {content.navigation.skipToContentLabel}
           </a>
+          <PersonJsonLd
+            locale={locale}
+            profile={content.profile}
+            languages={content.languages}
+          />
           <SiteHeader locale={locale} navigation={content.navigation} />
           <main id="main-content">{children}</main>
           <SiteFooter locale={locale} content={content} />

@@ -157,6 +157,9 @@ export function AboutPage({ content }: AboutPageProps) {
                       {certification.issuer}
                       {certification.credentialId ? ` · ${certification.credentialId}` : ""}
                     </p>
+                    <p className="font-mono text-xs text-muted-foreground/80">
+                      {certification.date}
+                    </p>
                   </li>
                 ))}
               </ul>

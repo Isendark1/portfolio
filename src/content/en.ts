@@ -225,6 +225,8 @@ export const englishContent = {
       location: "Paris, France",
       period: "January 2026 — Present",
       startDate: "2026-01",
+      description:
+        "I lead the Data & AI roadmap at Opteamis, connecting product priorities, platform reliability and measurable business outcomes. My role spans the six-product AI portfolio, the production cloud foundation and the teams turning new capabilities into dependable services.",
       summary:
         "Own the Data & AI roadmap, production platform and six-product AI portfolio across business and technical teams.",
       achievements: [
@@ -262,6 +264,8 @@ export const englishContent = {
       period: "March 2025 — December 2025",
       startDate: "2025-03",
       endDate: "2025-12",
+      description:
+        "I built the semantic search, matching and agentic AI foundations used across Opteamis staffing operations and client accounts. This role combined hands-on machine learning and data engineering with the industrialisation of APIs, pipelines and internal tools.",
       summary:
         "Built semantic search, matching, agentic AI and cloud data products for staffing operations and major client accounts.",
       achievements: [
@@ -299,6 +303,8 @@ export const englishContent = {
       period: "September 2024 — February 2025",
       startDate: "2024-09",
       endDate: "2025-02",
+      description:
+        "As a freelance engineer, I helped healthcare and insurance teams move from fragmented data initiatives to secure, usable cloud and AI foundations. I worked across architecture, governance, automation and analytics, from the first environment configuration through to business-facing reporting.",
       summary:
         "Delivered cloud, AI and analytics foundations for healthcare and insurance teams.",
       achievements: [
@@ -336,6 +342,8 @@ export const englishContent = {
       period: "March 2024 — September 2024",
       startDate: "2024-03",
       endDate: "2024-09",
+      description:
+        "At Société Générale, I delivered the data models and reporting foundations used to monitor performance across seven business units and 21 service centres. The role combined dbt pipeline automation, KPI governance, datamart design and close support for business teams.",
       summary:
         "Built data pipelines, datamarts and performance reporting across seven business units and 21 service centres.",
       achievements: [
@@ -365,6 +373,8 @@ export const englishContent = {
       period: "June 2023 — September 2023",
       startDate: "2023-06",
       endDate: "2023-09",
+      description:
+        "At ETIS Lab, I researched how computer-vision neural networks could move from software prototypes to efficient FPGA inference. I worked across model development, image processing and hardware-aware optimisation to improve both speed and deployment readiness.",
       summary:
         "Developed and optimised computer-vision neural networks for software and FPGA deployment.",
       achievements: [
@@ -389,6 +399,8 @@ export const englishContent = {
       period: "June 2022 — September 2022",
       startDate: "2022-06",
       endDate: "2022-09",
+      description:
+        "At the Prefecture of Taza, I transformed recurring HR reporting into an automated data workflow for approximately 300 staff members. The work connected collection, cleansing, KPI calculation and Power BI refreshes so teams could rely on current information instead of manual updates.",
       summary:
         "Automated HR data collection, KPI calculation and Power BI reporting for approximately 300 staff members.",
       achievements: [

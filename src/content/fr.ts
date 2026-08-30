@@ -225,6 +225,8 @@ export const frenchContent = {
       location: "Paris, France",
       period: "Janvier 2026 — Aujourd’hui",
       startDate: "2026-01",
+      description:
+        "Je pilote la roadmap Data & IA d’Opteamis en reliant les priorités produit, la fiabilité de la plateforme et les résultats métier. Mon rôle couvre le portefeuille de six produits IA, le socle cloud de production et les équipes qui transforment les nouvelles capacités en services fiables.",
       summary:
         "Pilotage de la roadmap Data & IA, de la plateforme de production et d’un portefeuille de six produits IA.",
       achievements: [
@@ -262,6 +264,8 @@ export const frenchContent = {
       period: "Mars 2025 — Décembre 2025",
       startDate: "2025-03",
       endDate: "2025-12",
+      description:
+        "J’ai construit les fondations de recherche sémantique, de matching et d’IA agentique utilisées par les opérations de staffing et les grands comptes d’Opteamis. Ce rôle associait machine learning, data engineering et industrialisation d’APIs, de pipelines et d’outils internes.",
       summary:
         "Construction de produits de recherche sémantique, matching, IA agentique et data cloud pour le staffing et les grands comptes.",
       achievements: [
@@ -299,6 +303,8 @@ export const frenchContent = {
       period: "Septembre 2024 — Février 2025",
       startDate: "2024-09",
       endDate: "2025-02",
+      description:
+        "En tant qu’ingénieur freelance, j’ai aidé des équipes de santé et d’assurance à passer d’initiatives data dispersées à des fondations cloud et IA sécurisées et utilisables. J’ai travaillé de l’architecture et la gouvernance jusqu’à l’automatisation et aux reportings métier.",
       summary:
         "Mise en place de fondations cloud, IA et analytics pour des équipes de santé et d’assurance.",
       achievements: [
@@ -336,6 +342,8 @@ export const frenchContent = {
       period: "Mars 2024 — Septembre 2024",
       startDate: "2024-03",
       endDate: "2024-09",
+      description:
+        "À la Société Générale, j’ai livré les modèles data et les fondations de reporting utilisées pour suivre la performance de sept filières et 21 centres de services. Le poste combinait automatisation de pipelines dbt, gouvernance des KPIs, conception de datamarts et accompagnement des équipes métiers.",
       summary:
         "Construction de pipelines, datamarts et reportings de performance couvrant sept filières et 21 centres de services.",
       achievements: [
@@ -365,6 +373,8 @@ export const frenchContent = {
       period: "Juin 2023 — Septembre 2023",
       startDate: "2023-06",
       endDate: "2023-09",
+      description:
+        "À l’ETIS Lab, j’ai étudié le passage de réseaux de neurones de vision de prototypes logiciels à une inférence FPGA efficace. Le travail couvrait le développement des modèles, le traitement d’image et l’optimisation orientée matériel.",
       summary:
         "Développement et optimisation de réseaux de neurones de vision pour déploiement logiciel et FPGA.",
       achievements: [
@@ -389,6 +399,8 @@ export const frenchContent = {
       period: "Juin 2022 — Septembre 2022",
       startDate: "2022-06",
       endDate: "2022-09",
+      description:
+        "À la Préfecture de Taza, j’ai transformé le reporting RH récurrent en un flux data automatisé pour environ 300 agents. Le dispositif reliait collecte, nettoyage, calcul des KPIs et rafraîchissement Power BI afin de remplacer les mises à jour manuelles par une information fiable et à jour.",
       summary:
         "Automatisation de la collecte RH, du calcul de KPIs et du reporting Power BI pour environ 300 agents.",
       achievements: [

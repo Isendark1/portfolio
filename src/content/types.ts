@@ -85,6 +85,7 @@ export type Experience = {
   period: string
   startDate: string
   endDate?: string
+  description: string
   summary: string
   achievements: string[]
   details: DetailGroup[]

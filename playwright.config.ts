@@ -1,7 +1,8 @@
 import { defineConfig, devices } from "@playwright/test"
 
 export default defineConfig({
-  testDir: "./src/e2e",
+  testDir: "./tests",
+  testMatch: "**/*.spec.ts",
   fullyParallel: true,
   use: {
     baseURL: "http://127.0.0.1:3000",

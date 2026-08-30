@@ -38,14 +38,7 @@ export function ExperienceList({ content }: ExperienceListProps) {
             <p className="text-sm text-muted-foreground">{role.location}</p>
           </div>
           <div className="flex flex-col gap-6 lg:col-span-8">
-            <p className="leading-7">{role.summary}</p>
-            <ul className="flex flex-col gap-3">
-              {role.achievements.map((achievement) => (
-                <li key={achievement} className="border-l border-border pl-4 leading-7">
-                  {achievement}
-                </li>
-              ))}
-            </ul>
+            <p className="max-w-3xl text-lg leading-8">{role.description}</p>
             <div className="flex flex-wrap gap-2">
               {role.technologies.map((technology) => (
                 <Badge key={technology} variant="outline">
@@ -59,6 +52,13 @@ export function ExperienceList({ content }: ExperienceListProps) {
                   <AccordionTrigger>{pages.experience.detailsLabel}</AccordionTrigger>
                   <AccordionContent>
                     <div className="flex flex-col gap-6 pt-2">
+                      <ul className="flex flex-col gap-3">
+                        {role.achievements.map((achievement) => (
+                          <li key={achievement} className="border-l border-border pl-4 leading-7">
+                            {achievement}
+                          </li>
+                        ))}
+                      </ul>
                       {role.details.map((group) => (
                         <div key={group.title} className="flex flex-col gap-3">
                           <h3 className="font-display text-lg font-semibold">{group.title}</h3>

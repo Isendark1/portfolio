@@ -8,7 +8,7 @@ type WorkPageProps = {
   content: PortfolioContent
 }
 
-export function WorkPage({ locale, content }: WorkPageProps) {
+export function WorkPage({ content }: WorkPageProps) {
   const { pages, caseStudies, labs } = content
   const copy = pages.work
 

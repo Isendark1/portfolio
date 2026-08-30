@@ -6,15 +6,12 @@ type CapabilityGridProps = {
 
 export function CapabilityGrid({ capabilities }: CapabilityGridProps) {
   return (
-    <ol className="grid border-y border-border lg:grid-cols-3 lg:divide-x lg:divide-border">
-      {capabilities.map((capability, index) => (
+    <ul className="grid border-y border-border lg:grid-cols-3 lg:divide-x lg:divide-border">
+      {capabilities.map((capability) => (
         <li
           key={capability.id}
           className="flex flex-col gap-6 border-b border-border px-1 py-8 last:border-b-0 sm:px-6 lg:border-b-0 lg:py-10"
         >
-          <span className="font-mono text-xs text-accent">
-            {String(index + 1).padStart(2, "0")}
-          </span>
           <div className="flex flex-col gap-3">
             <h3 className="font-display text-2xl font-semibold tracking-tight">
               {capability.title}
@@ -30,6 +27,6 @@ export function CapabilityGrid({ capabilities }: CapabilityGridProps) {
           </ul>
         </li>
       ))}
-    </ol>
+    </ul>
   )
 }

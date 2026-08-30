@@ -54,7 +54,9 @@ export function CaseStudyCard({
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
               {labels.outcome}
             </p>
-            <p className="break-words leading-7">{caseStudy.outcomes[0]}</p>
+            <p className="break-words leading-7">
+              {caseStudy.impactSummary ?? caseStudy.proofPoints[0]?.label}
+            </p>
           </div>
           {caseStudy.proofPoints.length > 0 ? (
             <div className="grid grid-cols-2 gap-3 border-y border-border py-4 sm:grid-cols-3">

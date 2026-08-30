@@ -43,6 +43,9 @@ describe("homepage hierarchy", () => {
     expect(screen.getAllByText("170+").length).toBeGreaterThanOrEqual(1)
     expect(screen.getAllByText("300+").length).toBeGreaterThanOrEqual(1)
     expect(screen.getAllByText("50+").length).toBeGreaterThanOrEqual(1)
+    expect(
+      screen.queryByText(/A reliable data platform powers AI products/i),
+    ).not.toBeInTheDocument()
   })
 
   it("features three selected case studies", () => {
@@ -56,12 +59,28 @@ describe("homepage hierarchy", () => {
     }
   })
 
-  it("presents two sourced testimonials without star ratings", () => {
+  it("uses a square portrait with an upper focal point", () => {
     renderHome("en")
 
+    const portraits = screen.getAllByTestId("hero-portrait")
+    expect(portraits.length).toBeGreaterThanOrEqual(1)
+    for (const portrait of portraits) {
+      expect(portrait).toHaveClass("aspect-square")
+    }
+    expect(screen.getAllByAltText(getContent("en").profile.portraitAlt)).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ className: expect.stringContaining("object-[50%_20%]") }),
+      ]),
+    )
+  })
+
+  it("presents three sourced testimonials without star ratings", () => {
+    renderHome("en")
+
+    expect(screen.getByText("Benjamin Adda")).toBeInTheDocument()
     expect(screen.getByText("Gilles Hubschwerlin")).toBeInTheDocument()
     expect(screen.getByText("Jerome Filippone")).toBeInTheDocument()
-    expect(screen.getAllByText("LinkedIn")).toHaveLength(2)
+    expect(screen.getAllByText("LinkedIn")).toHaveLength(3)
     expect(screen.queryByText("★")).not.toBeInTheDocument()
     expect(screen.queryByLabelText(/star/i)).not.toBeInTheDocument()
   })

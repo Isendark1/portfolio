@@ -1,5 +1,6 @@
 import Image from "next/image"
 import type { Locale, PortfolioContent } from "@/content"
+import { certificationLogos } from "@/content/media"
 import {
   Accordion,
   AccordionContent,
@@ -55,16 +56,13 @@ export function AboutPage({ content }: AboutPageProps) {
         <h2 className="font-display text-3xl font-semibold tracking-tight lg:col-span-4">
           {copy.approachTitle}
         </h2>
-        <ol className="flex flex-col gap-6 lg:col-span-8">
-          {copy.approach.map((item, index) => (
-            <li key={item} className="flex gap-4">
-              <span className="font-mono text-xs text-accent">
-                {String(index + 1).padStart(2, "0")}
-              </span>
+        <ul className="flex flex-col gap-6 lg:col-span-8">
+          {copy.approach.map((item) => (
+            <li key={item} className="border-l border-accent pl-4">
               <p className="max-w-2xl leading-7">{item}</p>
             </li>
           ))}
-        </ol>
+        </ul>
       </section>
 
       <Separator />
@@ -142,8 +140,27 @@ export function AboutPage({ content }: AboutPageProps) {
                 {category}
               </h3>
               <ul className="flex flex-col gap-4">
-                {items.map((certification) => (
-                  <li key={certification.id} className="flex flex-col gap-1 border-l border-border pl-4">
+                {items.map((certification) => {
+                  const logo =
+                    certification.logo ??
+                    certificationLogos[
+                      certification.issuer as keyof typeof certificationLogos
+                    ]
+
+                  return (
+                  <li key={certification.id} className="flex gap-4 border-l border-border pl-4">
+                    {logo ? (
+                      <span className="grid size-11 shrink-0 place-items-center rounded-lg border border-border bg-white p-1.5">
+                        <Image
+                          src={logo.src}
+                          alt={logo.alt}
+                          width={32}
+                          height={32}
+                          className="max-h-7 w-auto object-contain"
+                        />
+                      </span>
+                    ) : null}
+                    <div className="flex flex-col gap-1">
                     {certification.credentialUrl ? (
                       <a
                         href={certification.credentialUrl}
@@ -161,8 +178,10 @@ export function AboutPage({ content }: AboutPageProps) {
                       {certification.credentialId ? ` · ${certification.credentialId}` : ""}
                     </p>
                     {certification.date && !certification.date.toLowerCase().includes("not listed") && !certification.date.toLowerCase().includes("non précisée") ? <p className="font-mono text-xs text-muted-foreground/80">{certification.date}</p> : null}
+                    </div>
                   </li>
-                ))}
+                  )
+                })}
               </ul>
             </div>
           ))}

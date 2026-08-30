@@ -20,6 +20,7 @@ export function getCareerRoles(content: PortfolioContent): CareerRole[] {
       organisation: group.organisation,
       organisationDetail: group.organisationDetail,
       location: group.location,
+      organisationImage: group.image,
     })),
   )
 }

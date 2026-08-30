@@ -48,16 +48,35 @@ export type Metric = {
   detail: string
 }
 
+export type CaseStudyHighlight = {
+  category: string
+  items: string[]
+}
+
+export type ProofPoint = {
+  value: string
+  label: string
+  detail?: string
+}
+
 export type CaseStudy = {
   id: string
   contextId: string
   title: string
+  types: string[]
+  positionTitle: string
+  periodLabel: string
   context: string
   challenge: string
   role: string
   solution: string
-  highlights: string[]
-  outcomes: string[]
+  highlights: CaseStudyHighlight[]
+  impactSummary?: string
+  impactReach?: {
+    label: string
+    value: string
+  }
+  report?: ContentReport
   proofPoints: ProofPoint[]
   technologies: string[]
   featured: boolean
@@ -77,15 +96,20 @@ export type DetailGroup = {
   items: string[]
 }
 
+export type ContextImage = {
+  src: string
+  alt: string
+  caption?: string
+  fit?: "cover" | "contain"
+  aspect?: "video" | "square" | "wide"
+  /** product = UI screenshot; photo = place/context; brand = mark only (not full-bleed) */
+  variant?: "product" | "photo" | "brand"
+}
+
 export type BrandMark = {
   src: string
   alt: string
   shape: "square" | "wordmark"
-}
-
-export type ProofPoint = {
-  value: string
-  label: string
 }
 
 export type ExperienceRole = {
@@ -119,6 +143,9 @@ export type ExperienceGroup = {
   organisationDetail?: string
   location: string
   logo?: BrandMark
+  image?: ContextImage
+  gallery?: ContextImage[]
+  report?: ContentReport
   kind: "organisation" | "freelance"
   roles: ExperienceRole[]
   engagements: ClientEngagement[]
@@ -128,6 +155,7 @@ export type CareerRole = ExperienceRole & {
   organisation: string
   organisationDetail?: string
   location: string
+  organisationImage?: ContextImage
 }
 
 export type ProfessionalContext = {
@@ -137,6 +165,8 @@ export type ProfessionalContext = {
   period: string
   summary: string
   logo?: BrandMark
+  image?: ContextImage
+  gallery?: ContextImage[]
   caseStudyIds: string[]
   compact: boolean
 }
@@ -166,6 +196,12 @@ export type Certification = {
   date: string
   credentialId?: string
   credentialUrl?: string
+  logo?: BrandMark
+}
+
+export type ContentReport = {
+  href: string
+  label: string
 }
 
 export type Article = {
@@ -177,6 +213,7 @@ export type Article = {
   category: string
   tags: string[]
   url: string
+  format?: "article" | "pdf"
 }
 
 export type LabProject = {
@@ -265,15 +302,25 @@ export type PortfolioContent = {
     home: HomePageCopy
     work: PageCopy & {
       labsTitle: string
+      timelineLabel: string
+      detailsLabel: string
+      hideDetailsLabel: string
       contextLabel: string
       challengeLabel: string
       roleLabel: string
-      solutionLabel: string
-      highlightsLabel: string
-      outcomesLabel: string
+      overviewLabel: string
+      builtLabel: string
+      scopeLabel: string
+      impactLabel: string
       technologiesLabel: string
     }
-    experience: PageCopy & { detailsLabel: string }
+    experience: PageCopy & {
+      detailsLabel: string
+      hideDetailsLabel: string
+      highlightsLabel: string
+      viewWorkLabel: string
+      timelineLabel: string
+    }
     about: PageCopy & {
       approachTitle: string
       educationTitle: string
@@ -282,7 +329,7 @@ export type PortfolioContent = {
       courseworkLabel: string
       approach: string[]
     }
-    writing: PageCopy & { readLabel: string }
+    writing: PageCopy & { readLabel: string; downloadLabel: string }
   }
   contact: ContactContent
 }

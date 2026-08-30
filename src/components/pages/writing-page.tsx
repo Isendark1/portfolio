@@ -1,5 +1,6 @@
 import type { Locale, PortfolioContent } from "@/content"
 import { buttonVariants } from "@/components/ui/button"
+import { ReportDownloadLink } from "@/components/ui/report-download-link"
 import { cn } from "@/lib/utils"
 
 import { PageIntro } from "./page-intro"
@@ -33,14 +34,21 @@ export function WritingPage({ content }: WritingPageProps) {
                 {article.title}
               </h2>
               <p className="max-w-3xl leading-7 text-muted-foreground">{article.excerpt}</p>
-              <a
-                href={article.url}
-                target="_blank"
-                rel="noreferrer"
-                className={cn(buttonVariants({ variant: "ghost" }), "self-start")}
-              >
-                {copy.readLabel}
-              </a>
+              {article.format === "pdf" ? (
+                <ReportDownloadLink
+                  report={{ href: article.url, label: copy.downloadLabel }}
+                  className={cn(buttonVariants({ variant: "ghost" }), "self-start px-0")}
+                />
+              ) : (
+                <a
+                  href={article.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={cn(buttonVariants({ variant: "ghost" }), "self-start")}
+                >
+                  {copy.readLabel}
+                </a>
+              )}
             </div>
           </li>
         ))}

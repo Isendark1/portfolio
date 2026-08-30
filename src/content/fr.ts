@@ -1,3 +1,4 @@
+import { experienceGalleryImage, experienceImage, contentReport } from "./media"
 import type { ExperienceGroup, ExperienceRole, PortfolioContent } from "./types"
 
 type LegacyFrenchRole = Omit<ExperienceRole, "proofPoints"> & {
@@ -11,17 +12,73 @@ function groupFrenchExperience(roles: LegacyFrenchRole[]): ExperienceGroup[] {
   const evidence: Record<string, ExperienceRole["proofPoints"]> = {
     "opteamis-data-ai-lead": [{ value: "6", label: "produits IA" }, { value: "30 k€", label: "économie annuelle estimée" }, { value: "50+", label: "KPIs alignés" }],
     "opteamis-data-ai-engineer": [{ value: "200K+", label: "CV indexés" }, { value: "170+", label: "tools MCP" }, { value: "300+", label: "tables industrialisées" }],
-    "freelance-ai-engineer": [{ value: "2", label: "missions client" }, { value: "40+", label: "indicateurs MAIF" }],
+    "chu-metz-ai-engineer": [{ value: "3", label: "plateformes cloud livrées" }, { value: "Copilot", label: "analytics activé" }, { value: "1", label: "chatbot sémantique" }],
+    "maif-data-analytics-engineer": [{ value: "40+", label: "indicateurs techniques" }, { value: "3", label: "secteurs d’assurance" }],
     "societe-generale-data-analytics-engineer": [{ value: "7", label: "filières" }, { value: "21", label: "centres de services" }],
     "etis-ai-engineer": [{ value: "97 %", label: "précision" }, { value: "43/s", label: "images traitées" }, { value: "3×", label: "latence réduite" }],
-    "taza-data-analytics-engineer": [{ value: "300", label: "agents couverts" }],
+    "taza-data-analytics-engineer": [{ value: "300", label: "agents couverts" }, { value: "4", label: "KPIs RH automatisés" }],
   }
-  const metadata: Record<string, Pick<ExperienceGroup, "id" | "organisation" | "organisationDetail" | "location" | "kind">> = {
-    Opteamis: { id: "opteamis", organisation: "Opteamis", organisationDetail: "Startup French Tech 120", location: "Paris, France", kind: "organisation" },
-    "CHU Metz et MAIF Assurance": { id: "freelance", organisation: "Freelance", organisationDetail: "Ingénierie Data & IA indépendante", location: "Paris, France", kind: "freelance" },
-    "Société Générale": { id: "societe-generale", organisation: "Société Générale", location: "Paris, France", kind: "organisation" },
-    "ETIS Lab": { id: "etis-lab", organisation: "ETIS Lab", organisationDetail: "Laboratoire de recherche ENSEA", location: "Paris, France", kind: "organisation" },
-    "Préfecture de Taza": { id: "taza-prefecture", organisation: "Préfecture de Taza", location: "Taza, Maroc", kind: "organisation" },
+  const metadata: Record<string, Pick<ExperienceGroup, "id" | "organisation" | "organisationDetail" | "location" | "kind" | "logo" | "image" | "gallery" | "report">> = {
+    Opteamis: {
+      id: "opteamis",
+      organisation: "Opteamis",
+      organisationDetail: "Startup French Tech 120",
+      location: "Paris, France",
+      kind: "organisation",
+      logo: { src: "/opteamis.png", alt: "Logo Opteamis", shape: "square" },
+      image: experienceImage(
+        "opteamis",
+        "AgentStaffing — la suite de six outils IA derrière les produits staffing Opteamis",
+      ),
+    },
+    "CHU Metz": {
+      id: "chu-metz",
+      organisation: "CHU Metz",
+      organisationDetail: "Ingénierie Data & IA freelance",
+      location: "Paris, France",
+      kind: "freelance",
+      logo: { src: "/brands/chu-metz.png", alt: "Logo CHU Metz", shape: "square" },
+    },
+    "MAIF Assurance": {
+      id: "maif-insurance",
+      organisation: "MAIF Assurance",
+      organisationDetail: "Ingénierie Data & Analytics freelance",
+      location: "Paris, France",
+      kind: "freelance",
+      logo: { src: "/brands/maif.svg", alt: "Logo MAIF", shape: "square" },
+    },
+    "Société Générale": {
+      id: "societe-generale",
+      organisation: "Société Générale",
+      location: "Paris, France",
+      kind: "organisation",
+      logo: { src: "/brands/societe-generale.png", alt: "Logo Société Générale", shape: "wordmark" },
+    },
+    "ETIS Lab": {
+      id: "etis-lab",
+      organisation: "ETIS Lab",
+      organisationDetail: "Laboratoire de recherche ENSEA",
+      location: "Paris, France",
+      kind: "organisation",
+      logo: { src: "/etis.png", alt: "Logo ETIS Lab", shape: "wordmark" },
+      gallery: [
+        experienceGalleryImage(
+          "etis-zedboard",
+          "ZedBoard — carte Xilinx Zynq-7000 cible pour l’inférence FPGA LeNet-5",
+        ),
+        experienceGalleryImage(
+          "etis-lenet5",
+          "Architecture LeNet-5 — réseau convolutif entraîné sur MNIST",
+        ),
+      ],
+      report: contentReport("Télécharger le rapport (PDF)"),
+    },
+    "Préfecture de Taza": {
+      id: "taza-prefecture",
+      organisation: "Préfecture de Taza",
+      location: "Taza, Maroc",
+      kind: "organisation",
+    },
   }
   const grouped = new Map<string, ExperienceGroup>()
   for (const role of roles) {
@@ -34,12 +91,6 @@ function groupFrenchExperience(roles: LegacyFrenchRole[]): ExperienceGroup[] {
     }
     const group = grouped.get(info.id) ?? { ...info, engagements: [], roles: [] }
     group.roles.push(normalized)
-    if (info.id === "freelance" && group.engagements.length === 0) {
-      group.engagements = [
-        { id: "chu-metz", client: "CHU Metz", location: "Paris, France", summary: "Socle cloud et IA sécurisé pour l’exploration des données de santé.", proofPoints: [{ value: "GCP", label: "gouvernance configurée" }], achievements: [], technologies: ["GCP", "Qdrant", "Microsoft Fabric"] },
-        { id: "maif-insurance", client: "MAIF Assurance", location: "Paris, France", logo: { src: "/brands/maif.svg", alt: "Logo MAIF", shape: "square" }, summary: "Workflow trimestriel automatisé pour l’analytics assurance.", proofPoints: [{ value: "40+", label: "indicateurs techniques" }], achievements: [], technologies: ["VBA", "Power BI"] },
-      ]
-    }
     grouped.set(info.id, group)
   }
   return Array.from(grouped.values())
@@ -62,7 +113,7 @@ export const frenchContent = {
     },
     homeLabel: "Accueil",
     items: [
-      { label: "Réalisations", href: "/work" },
+      { label: "Travaux sélectionnés", href: "/work" },
       { label: "Expérience", href: "/experience" },
       { label: "À propos", href: "/about" },
       { label: "Articles", href: "/writing" },
@@ -123,27 +174,43 @@ export const frenchContent = {
       id: "ai-staffing-platform",
       contextId: "opteamis",
       title: "Plateforme IA de staffing et portefeuille produits",
+      types: ["Plateforme", "Produit", "IA"],
+      positionTitle: "Data & AI Lead",
+      periodLabel: "2026",
       context:
-        "Opteamis avait besoin d’un socle de production commun pour ses produits IA internes et ses agents destinés aux clients.",
+        "Opteamis avait besoin d’un socle de production commun pour ses produits IA internes et ses agents clients — pas d’un prototype isolé de plus.",
       challenge:
         "Transformer des initiatives IA distinctes en une plateforme sécurisée, observable et commercialisable, tout en alignant les priorités métiers et techniques.",
       role:
-        "Définition et pilotage de la roadmap Data & IA avec la Direction et les équipes Sales, Operations, Finance et Tech.",
+        "Pilotage de la roadmap Data & IA avec la Direction et les équipes Sales, Operations, Finance et Tech — de la priorisation aux standards de production.",
       solution:
-        "Industrialisation d’une plateforme multi-tenant avec gestion des droits et clés API, onboarding, suivi de consommation et facturation, sur un socle Google Cloud maîtrisé.",
+        "Une couche produit partagée pour les capacités IA internes.\n\nChaque produit pouvait être enregistré, autorisé et exposé via une plateforme commune, avec gestion des clés API, suivi de consommation, onboarding et facturation.\n\nLes services sous-jacents tournaient sur un socle Google Cloud maîtrisé avec IAM, observabilité et standards de déploiement partagés.",
       highlights: [
-        "Pilotage de Talent Search, RatePricer, Matchmaker, CV Parser, Agent Sourcer et assistant MCP comme un portefeuille unique.",
-        "Responsabilité de l’architecture, de l’IAM, de la sécurité, du monitoring, de la CI/CD et des coûts cloud.",
-        "Définition de standards de production et d’observabilité à partir des usages et retours utilisateurs.",
+        {
+          category: "Produit",
+          items: [
+            "Pilotage de Talent Search, RatePricer, Matchmaker, CV Parser, Agent Sourcer et assistant MCP comme un portefeuille unique.",
+          ],
+        },
+        {
+          category: "Plateforme",
+          items: [
+            "Responsabilité de l’architecture, de l’IAM, de la sécurité, du monitoring, de la CI/CD et des coûts cloud.",
+          ],
+        },
+        {
+          category: "Opérations",
+          items: [
+            "Définition de standards de production et d’observabilité à partir des usages et retours utilisateurs.",
+          ],
+        },
       ],
-      outcomes: [
-        "Un portefeuille de six produits IA piloté par une roadmap partagée.",
-        "Une plateforme conçue pour cataloguer et commercialiser les produits et agents IA internes.",
-      ],
+      impactSummary:
+        "Mise en place d’une plateforme partagée pour cataloguer, opérer et commercialiser les produits et agents IA internes.",
       proofPoints: [
-        { value: "6", label: "produits IA" },
-        { value: "30 k€", label: "économie annuelle estimée" },
-        { value: "50+", label: "KPIs alignés" },
+        { value: "6", label: "produits IA", detail: "pilotés comme un portefeuille" },
+        { value: "30 k€", label: "économie estimée", detail: "via remplacement SaaS" },
+        { value: "50+", label: "KPIs métiers", detail: "alignés dans une couche sémantique" },
       ],
       technologies: [
         "Vertex AI",
@@ -159,28 +226,43 @@ export const frenchContent = {
       id: "talent-search-matching",
       contextId: "opteamis",
       title: "Talent Search et matching profils–missions",
+      types: ["IA", "Recherche", "Data"],
+      positionTitle: "Data & AI Engineer",
+      periodLabel: "2025",
       context:
-        "Les équipes de staffing devaient accéder plus vite et plus précisément à un volume important de candidats et d’opportunités.",
+        "Les équipes de staffing devaient accéder plus vite et plus précisément à un volume important de candidats et d’opportunités, sans dépendre d’un SaaS externe coûteux.",
       challenge:
-        "Rechercher et rapprocher plus de 200 000 CV et 10 000 offres sans dépendre d’une solution SaaS externe coûteuse.",
+        "Rechercher et rapprocher plus de 200 000 CV et 10 000 offres tout en maîtrisant latence, coût et pertinence.",
       role:
-        "Conception des systèmes de recherche sémantique, de matching et d’estimation du TJM, du choix des embeddings à l’intégration en production.",
+        "Conception des systèmes de recherche sémantique, de matching et d’estimation du TJM, du choix des embeddings aux APIs de production.",
       solution:
-        "Combinaison d’embeddings Qwen-3, d’une indexation Pinecone et de la similarité cosinus, enrichie par l’analyse des candidats et le benchmark des TJM.",
+        "Une stack de retrieval sémantique autour des embeddings Qwen-3, d’une indexation Pinecone et de la similarité cosinus — enrichie par l’analyse candidats et le benchmark TJM via RatePricer.\n\nLe système a remplacé un fournisseur à 12 k€/mois par un pipeline interne à moins de 1 k€/an.",
       highlights: [
-        "Benchmark des infrastructures vectorielles sur le coût, la performance et la scalabilité.",
-        "Construction de RatePricer avec embeddings, PCA et CatBoost/LightGBM.",
-        "Intégration des fonctionnalités derrière des APIs de production pour les parcours commerciaux et clients.",
+        {
+          category: "Recherche",
+          items: [
+            "Benchmark des infrastructures vectorielles sur coût, performance et scalabilité avant mise en production.",
+          ],
+        },
+        {
+          category: "ML",
+          items: [
+            "Construction de RatePricer avec embeddings, PCA et CatBoost/LightGBM pour l’estimation du TJM.",
+          ],
+        },
+        {
+          category: "Livraison",
+          items: [
+            "Intégration recherche, matching et pricing derrière des APIs pour les parcours commerciaux et clients.",
+          ],
+        },
       ],
-      outcomes: [
-        "Plus de 200 000 CV et 10 000 opportunités couverts.",
-        "Remplacement d’un SaaS à 12 k€ par mois par une infrastructure interne à moins de 1 k€ par an.",
-        "80 % de précision selon la mesure métier définie pour RatePricer.",
-      ],
+      impactSummary:
+        "Remplacement d’une dépendance SaaS externe par une couche de recherche et matching propriétaire sur l’ensemble du vivier.",
       proofPoints: [
-        { value: "200K+", label: "CV indexés" },
-        { value: "10K", label: "opportunités rapprochées" },
-        { value: "80 %", label: "précision RatePricer" },
+        { value: "200K+", label: "CV indexés", detail: "interrogeables en production" },
+        { value: "10K", label: "opportunités", detail: "rapprochées aux profils" },
+        { value: "80 %", label: "précision RatePricer", detail: "selon le benchmark métier" },
       ],
       technologies: ["Qwen-3", "Pinecone", "FastAPI", "PCA", "CatBoost", "LightGBM"],
       featured: true,
@@ -189,20 +271,34 @@ export const frenchContent = {
       id: "mcp-assistant",
       contextId: "opteamis",
       title: "Assistant métier (MCP)",
+      types: ["Agents", "IA", "Produit"],
+      positionTitle: "Data & AI Engineer",
+      periodLabel: "2025",
       context:
-        "Les équipes métiers avaient besoin d’interroger les datamarts et d’utiliser les APIs opérationnelles en langage naturel.",
+        "Les équipes métiers avaient besoin d’interroger les datamarts et d’utiliser les APIs opérationnelles en langage naturel, sans contourner les frontières de service.",
       challenge:
-        "Exposer un large périmètre fonctionnel sans perdre la structure et les contrôles des services sous-jacents.",
+        "Exposer un large périmètre fonctionnel en conversation tout en conservant des tools typés, des permissions et de l’auditabilité.",
       role:
-        "Conception et développement de l’interface conversationnelle et de son intégration FastMCP.",
+        "Conception et développement de l’interface conversationnelle et de son intégration FastMCP avec datamarts et APIs internes.",
       solution:
-        "Création d’un assistant de type ChatGPT qui interroge les données métiers et orchestre les APIs internes pour les besoins, missions, profils, revenus et marges.",
+        "Un assistant de type ChatGPT qui interroge les données métiers et orchestre les APIs internes pour besoins, missions, profils, revenus et marges.\n\nChaque capacité était exposée comme un tool MCP typé pour que le modèle raisonne sur des services structurés plutôt que sur un accès base brut.",
       highlights: [
-        "Connexion des datamarts et APIs à travers des tools typés.",
-        "Couverture de parcours de création, recherche et analyse opérationnelle.",
+        {
+          category: "Produit",
+          items: [
+            "Couverture des parcours de création, recherche et analyse opérationnelle dans une surface conversationnelle unique.",
+          ],
+        },
+        {
+          category: "Intégration",
+          items: [
+            "Connexion des datamarts et APIs via des tools typés avec schémas et garde-fous cohérents.",
+          ],
+        },
       ],
-      outcomes: ["Plus de 170 tools accessibles depuis une interface conversationnelle unique."],
-      proofPoints: [{ value: "170+", label: "tools MCP" }],
+      impactSummary:
+        "Un point d’entrée conversationnel unique donnant accès à plus de 170 tools opérationnels.",
+      proofPoints: [{ value: "170+", label: "tools MCP", detail: "dans une interface unique" }],
       technologies: ["FastMCP", "Python", "APIs internes", "BigQuery", "LLMs"],
       featured: true,
     },
@@ -210,26 +306,44 @@ export const frenchContent = {
       id: "cloud-data-platform",
       contextId: "opteamis",
       title: "Plateforme data cloud et semantic layer",
+      types: ["Plateforme", "Data", "Analytics"],
+      positionTitle: "Data & AI Engineer",
+      periodLabel: "2025",
       context:
-        "Les équipes Sales, Marketing, Operations et les grands comptes s’appuyaient sur des données opérationnelles fragmentées.",
+        "Les équipes Sales, Marketing, Operations et les grands comptes s’appuyaient sur des données fragmentées et des définitions KPI incohérentes.",
       challenge:
-        "Construire des pipelines fiables et partager des définitions de KPIs cohérentes entre pilotage métier et financier.",
+        "Construire des pipelines fiables et partager des définitions de KPIs cohérentes entre pilotage métier et financier, sans ralentir les équipes de delivery.",
       role:
         "Industrialisation de l’ingestion et des transformations, avec animation d’ateliers d’alignement des KPIs auprès de la Direction, des clients et des métiers.",
       solution:
-        "Mise en place d’Airbyte, de pipelines dbt modulaires et testés, de datamarts BigQuery et de dashboards Looker sur Google Cloud.",
+        "Une couche d’ingestion et de modélisation sur Google Cloud : connecteurs Airbyte, pipelines dbt modulaires et testés, datamarts BigQuery et reporting Looker.\n\nLes définitions KPI ont été documentées, testées et versionnées avant mise en production pour que métier et finance partagent une même couche sémantique.",
       highlights: [
-        "Création de datamarts Sales, Marketing et Operations.",
-        "Structuration de plus de 50 KPIs dans une couche sémantique partagée.",
-        "Documentation et tests des transformations avant mise en production.",
+        {
+          category: "Data",
+          items: [
+            "Création de datamarts Sales, Marketing et Operations à partir de systèmes sources fragmentés.",
+          ],
+        },
+        {
+          category: "Couche sémantique",
+          items: [
+            "Structuration de plus de 50 KPIs dans une couche partagée entre reporting direction et clients.",
+          ],
+        },
+        {
+          category: "Gouvernance",
+          items: [
+            "Documentation et tests des transformations avant déploiement en production.",
+          ],
+        },
       ],
-      outcomes: [
-        "Plus de 300 tables industrialisées.",
-        "Des dashboards utilisés pour piloter notamment AXA, EDF, Hermès et Manpower.",
-      ],
+      impactReach: {
+        label: "Déployé chez",
+        value: "AXA · EDF · Hermès · Manpower",
+      },
       proofPoints: [
-        { value: "300+", label: "tables industrialisées" },
-        { value: "50+", label: "KPIs alignés" },
+        { value: "300+", label: "tables", detail: "industrialisées en production" },
+        { value: "50+", label: "KPIs", detail: "alignés entre équipes" },
       ],
       technologies: ["Airbyte", "dbt", "BigQuery", "GCS", "Looker", "Google Cloud"],
       featured: false,
@@ -238,51 +352,118 @@ export const frenchContent = {
       id: "document-intelligence",
       contextId: "opteamis",
       title: "CV Parser LLM et intelligence documentaire",
+      types: ["IA", "Document", "Produit"],
+      positionTitle: "Data & AI Engineer",
+      periodLabel: "2025",
       context:
-        "Les parcours de staffing et d’onboarding dépendaient d’un parsing externe et d’extractions documentaires manuelles.",
+        "Les parcours de staffing et d’onboarding dépendaient d’un parsing externe et d’extractions manuelles — coût, latence et qualité limitants.",
       challenge:
         "Améliorer la précision de l’extraction structurée et internaliser les capacités documentaires critiques.",
       role:
-        "Conception et industrialisation du CV Parser LLM, puis mise en place de la solution OCR associée.",
+        "Conception et industrialisation du CV Parser LLM, puis mise en place du pipeline OCR pour pièces d’identité et documents d’entreprise.",
       solution:
-        "Association d’un schéma structuré extrait par LLM avec Google Document AI et Vision AI pour les pièces d’identité, Kbis et documents d’enregistrement.",
+        "Un schéma CV structuré par LLM combiné à Google Document AI et Vision AI pour pièces d’identité, Kbis et documents d’enregistrement.\n\nLe parser extrayait expériences, formations, langues, outils et certifications en enregistrements typés prêts pour les workflows de staffing.",
       highlights: [
-        "Extraction structurée des expériences, formations, langues, outils et certifications.",
-        "Intégration de l’OCR dans une offre commercialisée auprès des clients.",
+        {
+          category: "Extraction",
+          items: [
+            "Structuration des champs CV avec une précision supérieure à l’ancienne intégration ATS.",
+          ],
+        },
+        {
+          category: "Produit",
+          items: [
+            "Packaging des capacités OCR dans une offre commercialisée auprès des clients.",
+          ],
+        },
       ],
-      outcomes: [
-        "Précision d’extraction améliorée par rapport à l’ancienne solution ATS.",
-        "Remplacement d’un SaaS externe et économie estimée à 30 k€ par an.",
+      impactSummary:
+        "Remplacement d’un SaaS de parsing CV et internalisation de l’intelligence documentaire.",
+      proofPoints: [
+        { value: "30 k€", label: "économie estimée", detail: "par an via remplacement SaaS" },
       ],
-      proofPoints: [{ value: "30 k€", label: "économie annuelle estimée" }],
       technologies: ["LLMs", "Google Document AI", "Vision AI", "Pydantic", "FastAPI"],
       featured: false,
     },
     {
       id: "chu-metz-ai-foundation",
-      contextId: "freelance",
+      contextId: "chu-metz",
       title: "Socle cloud et IA du CHU Metz",
-      context: "L’équipe data de l’hôpital avait besoin d’un socle sécurisé pour l’analytics cloud et l’exploration en langage naturel.",
-      challenge: "Aligner architecture cible, gouvernance et accès IA entre GCP, Microsoft Fabric et les données métiers.",
-      role: "Travail direct avec le Head of Data sur l’architecture, les priorités, l’IAM, le MFA et les premiers cas d’usage sémantiques.",
-      solution: "Configuration du tenant GCP, déploiement d’Azure Data Factory et Microsoft Fabric, puis construction d’un chatbot Qdrant basé sur les embeddings OpenAI.",
-      highlights: ["Activation de Power BI Copilot et de dashboards pilotés par des prompts en langage naturel.", "Mise en place des rôles IAM, du MFA et de la recherche vectorielle sur les données métiers."],
-      outcomes: ["Un socle cloud et IA sécurisé, prêt pour l’exploration data par les équipes métiers."],
-      proofPoints: [{ value: "GCP", label: "gouvernance configurée" }, { value: "Qdrant", label: "accès sémantique" }],
+      types: ["Cloud", "IA", "Santé"],
+      positionTitle: "Freelance AI Engineer",
+      periodLabel: "2024–2025",
+      context:
+        "L’équipe data de l’hôpital avait besoin d’un socle sécurisé pour l’analytics cloud et l’exploration en langage naturel sur des données sensibles.",
+      challenge:
+        "Aligner architecture cible, gouvernance et accès IA entre GCP, Microsoft Fabric et les systèmes hospitaliers existants.",
+      role:
+        "Travail direct avec le Head of Data sur l’architecture, les priorités, l’IAM, le MFA et les premiers cas d’usage sémantiques.",
+      solution:
+        "Un socle dual-cloud : tenant GCP sécurisé avec IAM et MFA, Azure Data Factory et Microsoft Fabric pour l’analytics, plus un chatbot Qdrant basé sur les embeddings OpenAI pour l’exploration sémantique.\n\nPower BI Copilot a été activé pour que les équipes métiers interrogent les dashboards en langage naturel.",
+      highlights: [
+        {
+          category: "Cloud",
+          items: [
+            "Configuration de la gouvernance GCP, des rôles IAM et du multi-factor authentication.",
+          ],
+        },
+        {
+          category: "Analytics",
+          items: [
+            "Déploiement d’ADF et Microsoft Fabric avec Power BI Copilot activé.",
+          ],
+        },
+        {
+          category: "IA",
+          items: [
+            "Construction d’un chatbot vectoriel pour l’exploration des données en langage naturel.",
+          ],
+        },
+      ],
+      impactSummary:
+        "Livraison d’un socle cloud et IA sécurisé, prêt pour l’analytics hospitalier et l’accès sémantique aux données.",
+      proofPoints: [
+        { value: "3", label: "plateformes cloud", detail: "déployées et gouvernées" },
+        { value: "1", label: "chatbot sémantique", detail: "en production" },
+      ],
       technologies: ["GCP", "Azure Data Factory", "Microsoft Fabric", "Qdrant", "OpenAI", "Power BI"],
       featured: false,
     },
     {
       id: "maif-insurance-analytics",
-      contextId: "freelance",
+      contextId: "maif-insurance",
       title: "Workflow analytics assurance MAIF",
-      context: "La MAIF devait intégrer, nettoyer et comparer les données trimestrielles de plusieurs secteurs d’assurance.",
-      challenge: "Remplacer le travail manuel sur tableur par un dataset harmonisé et un reporting fiable des indicateurs techniques.",
-      role: "Automatisation de l’intégration et du nettoyage trimestriels, puis consolidation des indicateurs dans Power BI.",
-      solution: "Connexion de macros VBA, harmonisation des données Automobile, Construction et IRD, et création du reporting par secteur et réseau.",
-      highlights: ["Standardisation des comparaisons trimestrielles sur trois secteurs.", "Consolidation des provisions et résultats techniques par secteur et réseau de distribution."],
-      outcomes: ["Une vue Power BI couvrant plus de 40 indicateurs techniques."],
-      proofPoints: [{ value: "40+", label: "indicateurs techniques" }, { value: "3", label: "secteurs d’assurance" }],
+      types: ["Analytics", "Automatisation", "Assurance"],
+      positionTitle: "Freelance Data Analytics Engineer",
+      periodLabel: "2024–2025",
+      context:
+        "La MAIF devait intégrer, nettoyer et comparer les données trimestrielles de plusieurs secteurs d’assurance — sans cycles manuels sur tableur.",
+      challenge:
+        "Remplacer le travail manuel sur tableur par un dataset harmonisé et un reporting fiable des indicateurs techniques.",
+      role:
+        "Automatisation de l’intégration et du nettoyage trimestriels, puis consolidation des indicateurs dans Power BI.",
+      solution:
+        "Intégration et nettoyage trimestriels pilotés par VBA, harmonisation des données Automobile, Construction et IRD, et reporting secteur/réseau dans Power BI.\n\nLe workflow standardisait les comparaisons trimestrielles sur trois lignes d’assurance.",
+      highlights: [
+        {
+          category: "Automatisation",
+          items: [
+            "Connexion macros, règles de nettoyage et logique de refresh dans un pipeline trimestriel reproductible.",
+          ],
+        },
+        {
+          category: "Reporting",
+          items: [
+            "Consolidation des provisions et résultats techniques par secteur et réseau de distribution.",
+          ],
+        },
+      ],
+      impactSummary:
+        "Une vue Power BI unique pour les indicateurs techniques sur les secteurs d’assurance.",
+      proofPoints: [
+        { value: "40+", label: "indicateurs techniques", detail: "dans une vue unique" },
+        { value: "3", label: "secteurs d’assurance", detail: "harmonisés trimestriellement" },
+      ],
       technologies: ["VBA", "Power BI", "Nettoyage data", "Intégration data"],
       featured: false,
     },
@@ -290,13 +471,37 @@ export const frenchContent = {
       id: "societe-generale-performance-data",
       contextId: "societe-generale",
       title: "Produits data de performance — Société Générale",
-      context: "Les équipes de performance avaient besoin de produits data et de définitions KPI cohérentes dans une organisation bancaire étendue.",
-      challenge: "Automatiser le reporting et fiabiliser les ratios de productivité, le suivi crédit et les indicateurs stratégiques.",
-      role: "Conception de pipelines dbt, modèles de productivité et datamarts métiers, avec accompagnement des analystes et équipes reporting.",
-      solution: "Construction de transformations BigQuery/GCP, automatisation des dashboards MicroStrategy et Power BI, et alignement des KPIs.",
-      highlights: ["Modélisation des ratios OPE, OPP, FIP et FPE.", "Mise en place des indicateurs SUCC et FTI et de datamarts de suivi crédit."],
-      outcomes: ["Le reporting de performance couvrait sept filières et 21 centres de services."],
-      proofPoints: [{ value: "7", label: "filières" }, { value: "21", label: "centres de services" }],
+      types: ["Data", "Analytics", "Banque"],
+      positionTitle: "Data Analytics Engineer",
+      periodLabel: "2024",
+      context:
+        "Les équipes de performance avaient besoin de produits data et de définitions KPI cohérentes dans une organisation bancaire étendue.",
+      challenge:
+        "Automatiser le reporting et fiabiliser les ratios de productivité, le suivi crédit et les indicateurs stratégiques.",
+      role:
+        "Conception de pipelines dbt, modèles de productivité et datamarts métiers, avec accompagnement des analystes et équipes reporting.",
+      solution:
+        "Transformations BigQuery/GCP avec dashboards MicroStrategy et Power BI automatisés, modèles de productivité (OPE, OPP, FIP, FPE) et datamarts de suivi crédit.\n\nLes définitions KPI ont été alignées dans un référentiel partagé pour que sept filières comparent la performance sur la même base.",
+      highlights: [
+        {
+          category: "Modélisation",
+          items: [
+            "Modélisation des ratios OPE, OPP, FIP et FPE et des indicateurs SUCC/FTI.",
+          ],
+        },
+        {
+          category: "Livraison",
+          items: [
+            "Construction de datamarts de suivi crédit et accompagnement des analystes sur MicroStrategy.",
+          ],
+        },
+      ],
+      impactSummary:
+        "Standardisation du reporting de performance sur sept filières et 21 centres de services.",
+      proofPoints: [
+        { value: "7", label: "filières", detail: "sur des KPIs partagés" },
+        { value: "21", label: "centres de services", detail: "couverts par le reporting" },
+      ],
       technologies: ["dbt", "BigQuery", "GCP", "MicroStrategy", "Power BI", "SQL"],
       featured: false,
     },
@@ -304,32 +509,91 @@ export const frenchContent = {
       id: "etis-fpga-inference",
       contextId: "etis-lab",
       title: "Optimisation d’inférence FPGA — ETIS Lab",
-      context: "Le projet de recherche étudiait le passage de modèles de vision de prototypes logiciels à une inférence matérielle efficace.",
-      challenge: "Préserver la précision tout en réduisant la latence et en augmentant le débit sur une cible FPGA.",
-      role: "Développement de CNN et de LeNet-5, pipeline de traitement d’image, portage et optimisation HLS.",
-      solution: "Combinaison d’expérimentations PyTorch/TensorFlow, de C++ et de déploiement FPGA avec benchmark face à la version logicielle.",
-      highlights: ["Reconnaissance de chiffres, classification et segmentation.", "Mesure des implémentations software et FPGA sur des charges comparables."],
-      outcomes: ["97 % de précision, 43 images par seconde et latence réduite d’un facteur trois."],
-      proofPoints: [{ value: "97 %", label: "précision" }, { value: "43/s", label: "images traitées" }, { value: "3×", label: "latence réduite" }],
+      types: ["Recherche", "Vision", "FPGA"],
+      positionTitle: "AI Engineer",
+      periodLabel: "2023",
+      context:
+        "Le projet de recherche étudiait le passage de modèles de vision de prototypes logiciels à une inférence matérielle efficace sur une cible ZedBoard.",
+      challenge:
+        "Préserver la précision tout en réduisant la latence et en augmentant le débit sur une cible FPGA.",
+      role:
+        "Développement de CNN et de LeNet-5, pipeline de traitement d’image, portage et optimisation HLS.",
+      solution:
+        "Une boucle d’expérimentation PyTorch/TensorFlow alimentant un déploiement FPGA C++/HLS de LeNet-5 pour la reconnaissance de chiffres MNIST.\n\nLes implémentations software et matériel ont été benchmarkées sur des charges comparables pour quantifier le compromis latence/débit.",
+      highlights: [
+        {
+          category: "Recherche",
+          items: [
+            "Couverture de la reconnaissance de chiffres, classification et segmentation.",
+          ],
+        },
+        {
+          category: "Ingénierie",
+          items: [
+            "Portage de LeNet-5 depuis les frameworks deep learning vers une inférence FPGA optimisée.",
+          ],
+        },
+      ],
+      impactSummary:
+        "Réduction de latence d’un facteur 3 sur FPGA tout en maintenant 97 % de précision à 43 images par seconde.",
+      proofPoints: [
+        { value: "97 %", label: "précision", detail: "sur le benchmark MNIST" },
+        { value: "43/s", label: "débit", detail: "images traitées" },
+        { value: "3×", label: "latence réduite", detail: "vs baseline software" },
+      ],
       technologies: ["PyTorch", "TensorFlow", "C++", "FPGA", "HLS", "Computer Vision"],
+      report: contentReport("Télécharger le rapport (PDF)"),
       featured: false,
     },
     {
       id: "taza-hr-analytics",
       contextId: "taza-prefecture",
       title: "Automatisation du reporting RH — Taza",
-      context: "La Préfecture de Taza devait disposer d’indicateurs RH à jour sans répéter les collectes et mises à jour manuelles.",
-      challenge: "Relier collecte, nettoyage, calcul des KPIs et rafraîchissement des dashboards dans un workflow fiable.",
-      role: "Construction du pipeline Python, SQL et Cloud Run et conception des vues Power BI utilisées par les équipes RH.",
-      solution: "Intégration des webhooks Typeform, préparation automatisée des données et rafraîchissement des indicateurs RH.",
-      highlights: ["Conception de dashboards démographiques à rafraîchissement dynamique.", "Calcul des moyennes et scores par équipe via des pipelines Python réutilisables."],
-      outcomes: ["Reporting RH automatisé pour environ 300 agents."],
-      proofPoints: [{ value: "300", label: "agents couverts" }],
+      types: ["Automatisation", "Analytics", "Secteur public"],
+      positionTitle: "Data Analytics Engineer",
+      periodLabel: "2022",
+      context:
+        "La Préfecture de Taza devait disposer d’indicateurs RH à jour pour ~300 agents, sans répéter collectes et mises à jour manuelles.",
+      challenge:
+        "Relier collecte, nettoyage, calcul des KPIs et rafraîchissement des dashboards dans un workflow fiable.",
+      role:
+        "Construction du pipeline Python, SQL et Cloud Run et conception des vues Power BI utilisées par les équipes RH.",
+      solution:
+        "Un pipeline de bout en bout : webhooks Typeform vers Cloud Run, nettoyage automatisé et recalcul des KPIs, puis refresh Power BI pour rétention, turnover, absentéisme et reporting démographique.\n\nLes moyennes et scores par équipe étaient calculés via des pipelines Python réutilisables.",
+      highlights: [
+        {
+          category: "Pipeline",
+          items: [
+            "Connexion Typeform → Cloud Run → SQL → Power BI avec ingestion pilotée par webhooks.",
+          ],
+        },
+        {
+          category: "Reporting",
+          items: [
+            "Conception de dashboards démographiques à rafraîchissement dynamique à chaque collecte.",
+          ],
+        },
+      ],
+      impactSummary:
+        "Reporting RH automatisé pour environ 300 agents sur quatre KPIs centraux.",
+      proofPoints: [
+        { value: "300", label: "agents couverts", detail: "dans le reporting automatisé" },
+        { value: "4", label: "KPIs RH", detail: "rafraîchis à chaque collecte" },
+      ],
       technologies: ["Python", "SQL", "Typeform", "Cloud Run", "Power BI"],
       featured: false,
     },
   ],
   testimonials: [
+    {
+      id: "benjamin-adda",
+      quote:
+        "I had the pleasure of working with Nasrallah in my Data & AI team. He consistently demonstrated strong professionalism, reliability, and a real sense of ownership. He takes responsibility from start to finish, works autonomously, and can always be trusted to deliver with quality and commitment. I would gladly work with him again and highly recommend him as a Data & AI Engineer.",
+      quoteLabel: "Recommandation LinkedIn originale en anglais",
+      author: "Benjamin Adda",
+      position: "CTPO chez Opteamis | French Tech 120",
+      source: "LinkedIn",
+    },
     {
       id: "gilles-hubschwerlin",
       quote:
@@ -352,11 +616,60 @@ export const frenchContent = {
     },
   ],
   professionalContexts: [
-    { id: "opteamis", name: "Opteamis", detail: "Startup French Tech 120", period: "Mars 2025 — Aujourd’hui", summary: "Un portefeuille Data & IA en production, des produits staffing aux plateformes internes et systèmes clients.", logo: { src: "/opteamis.png", alt: "Logo Opteamis", shape: "square" }, caseStudyIds: ["ai-staffing-platform", "talent-search-matching", "mcp-assistant", "cloud-data-platform", "document-intelligence"], compact: false },
-    { id: "freelance", name: "Freelance", detail: "Ingénierie Data & IA indépendante", period: "Septembre 2024 — Février 2025", summary: "Fondations cloud, IA et analytics livrées pour des missions santé et assurance.", logo: { src: "/freelance.png", alt: "Illustration freelance", shape: "square" }, caseStudyIds: ["chu-metz-ai-foundation", "maif-insurance-analytics"], compact: false },
-    { id: "societe-generale", name: "Société Générale", period: "Mars 2024 — Septembre 2024", summary: "Produits data de performance et gouvernance des KPIs dans une organisation bancaire majeure.", logo: { src: "/brands/societe-generale.png", alt: "Logo Société Générale", shape: "wordmark" }, caseStudyIds: ["societe-generale-performance-data"], compact: false },
-    { id: "etis-lab", name: "ETIS Lab", detail: "Laboratoire de recherche ENSEA", period: "Juin 2023 — Septembre 2023", summary: "Optimisation de modèles de vision pour l’inférence software et FPGA.", logo: { src: "/etis.png", alt: "Logo ETIS Lab", shape: "wordmark" }, caseStudyIds: ["etis-fpga-inference"], compact: false },
-    { id: "taza-prefecture", name: "Préfecture de Taza", period: "Juin 2022 — Septembre 2022", summary: "Automatisation de la collecte RH et du reporting.", caseStudyIds: ["taza-hr-analytics"], compact: true },
+    {
+      id: "opteamis",
+      name: "Opteamis",
+      detail: "Startup French Tech 120",
+      period: "Mars 2025 — Aujourd’hui",
+      summary: "Un portefeuille Data & IA en production, des produits staffing aux plateformes internes et systèmes clients.",
+      logo: { src: "/opteamis.png", alt: "Logo Opteamis", shape: "square" },
+      image: experienceImage(
+        "opteamis",
+        "AgentStaffing — la suite de six outils IA derrière les produits staffing Opteamis",
+      ),
+      caseStudyIds: ["ai-staffing-platform", "talent-search-matching", "mcp-assistant", "cloud-data-platform", "document-intelligence"],
+      compact: false,
+    },
+    {
+      id: "chu-metz",
+      name: "CHU Metz",
+      detail: "Ingénierie Data & IA freelance",
+      period: "Septembre 2024 — Février 2025",
+      summary: "Fondation cloud, analytics et données sémantiques sécurisée pour les équipes hospitalières.",
+      logo: { src: "/brands/chu-metz.png", alt: "Logo CHU Metz", shape: "square" },
+      caseStudyIds: ["chu-metz-ai-foundation"],
+      compact: false,
+    },
+    {
+      id: "maif-insurance",
+      name: "MAIF Assurance",
+      detail: "Ingénierie Data & Analytics freelance",
+      period: "Septembre 2024 — Février 2025",
+      summary: "Automatisation de l’intégration, du nettoyage et des indicateurs techniques d’assurance.",
+      logo: { src: "/brands/maif.svg", alt: "Logo MAIF", shape: "square" },
+      caseStudyIds: ["maif-insurance-analytics"],
+      compact: false,
+    },
+    {
+      id: "etis-lab",
+      name: "ETIS Lab",
+      detail: "Laboratoire de recherche ENSEA",
+      period: "Juin 2023 — Septembre 2023",
+      summary: "Optimisation de modèles de vision pour l’inférence software et FPGA.",
+      logo: { src: "/etis.png", alt: "Logo ETIS Lab", shape: "wordmark" },
+      gallery: [
+        experienceGalleryImage(
+          "etis-zedboard",
+          "ZedBoard — carte Xilinx Zynq-7000 cible pour l’inférence FPGA LeNet-5",
+        ),
+        experienceGalleryImage(
+          "etis-lenet5",
+          "Architecture LeNet-5 — réseau convolutif entraîné sur MNIST",
+        ),
+      ],
+      caseStudyIds: ["etis-fpga-inference"],
+      compact: false,
+    },
   ],
   experience: groupFrenchExperience([
     {
@@ -368,30 +681,30 @@ export const frenchContent = {
       period: "Janvier 2026 — Aujourd’hui",
       startDate: "2026-01",
       description:
-        "Je pilote la roadmap Data & IA d’Opteamis en reliant les priorités produit, la fiabilité de la plateforme et les résultats métier. Mon rôle couvre le portefeuille de six produits IA, le socle cloud de production et les équipes qui transforment les nouvelles capacités en services fiables.",
+        "Je pilote la roadmap Data & IA sur six produits IA, de la priorisation produit à la fiabilité plateforme et aux résultats métier mesurables. Mon rôle couvre le socle cloud de production et les équipes qui transforment les nouvelles capacités en services fiables.",
       summary:
         "Pilotage de la roadmap Data & IA, de la plateforme de production et d’un portefeuille de six produits IA.",
       achievements: [
-        "Définition et pilotage d’un portefeuille de six produits IA avec la Direction et les équipes transverses.",
-        "Industrialisation d’une plateforme IA multi-tenant avec gestion des accès, onboarding, consommation et facturation.",
-        "Responsabilité de l’infrastructure Data & IA GCP, de sa sécurité, de son observabilité, de la CI/CD et des coûts.",
-        "Industrialisation d’un CV Parser LLM remplaçant un SaaS externe, avec 30 k€ d’économie annuelle estimée.",
-        "Structuration de plus de 50 KPIs dans une couche sémantique commune.",
+        "Pilotage d’un portefeuille de six produits IA avec la Direction",
+        "Industrialisation d’une plateforme IA multi-tenant avec accès, usage et facturation",
+        "Responsabilité de l’infrastructure Data & IA GCP, sécurité, observabilité et CI/CD",
+        "Remplacement d’un SaaS CV-parser externe par un LLM interne — ~30 k€/an économisés",
+        "Structuration de 50+ KPIs dans une couche sémantique commune",
       ],
       details: [
         {
           title: "Pilotage produit",
           items: [
-            "Priorisation des fonctionnalités et améliorations des modèles à partir des usages, retours et objectifs métier.",
-            "Product building d’une plateforme de contractualisation couvrant génération, validation, versions, signatures et traçabilité.",
-            "Conception d’un ERP interne centralisant facturation, paiements, activité, chiffre d’affaires et marge.",
+            "Priorisation de la roadmap à partir des usages et objectifs métier",
+            "Product building d’une plateforme de contractualisation de bout en bout",
+            "Conception d’un ERP interne pour facturation, CA et marges",
           ],
         },
         {
           title: "Responsabilité plateforme",
           items: [
-            "Gestion de l’architecture, du dimensionnement, de l’IAM, de la sécurité, du monitoring et des environnements Vertex AI, BigQuery, GCS, Cloud Run et Cloud SQL.",
-            "Définition des standards de production et d’observabilité de la plateforme IA.",
+            "Gestion des environnements Vertex AI, BigQuery, GCS, Cloud Run et Cloud SQL",
+            "Définition des standards de production et d’observabilité de la plateforme IA",
           ],
         },
       ],
@@ -407,74 +720,75 @@ export const frenchContent = {
       startDate: "2025-03",
       endDate: "2025-12",
       description:
-        "J’ai construit les fondations de recherche sémantique, de matching et d’IA agentique utilisées par les opérations de staffing et les grands comptes d’Opteamis. Ce rôle associait machine learning, data engineering et industrialisation d’APIs, de pipelines et d’outils internes.",
+        "Construction des fondations de recherche sémantique, matching et IA agentique — de 200K+ CV à un assistant MCP à 170 tools et une data cloud industrialisée.",
       summary:
         "Construction de produits de recherche sémantique, matching, IA agentique et data cloud pour le staffing et les grands comptes.",
       achievements: [
-        "Conception de Talent Search sur plus de 200 000 CV avec embeddings Qwen-3 et Pinecone.",
-        "Construction du matching profils–missions sur 200 000+ CV et 10 000 offres, remplaçant un SaaS à 12 k€ par mois.",
-        "Développement d’un assistant FastMCP intégrant plus de 170 tools métiers et APIs internes.",
-        "Industrialisation de plus de 300 tables avec Airbyte et des pipelines dbt modulaires et testés.",
-        "Mise en place d’une extraction OCR avec Google Document AI et Vision AI pour une offre client.",
+        "Conception de Talent Search sur 200 000+ CV avec Qwen-3 et Pinecone",
+        "Matching profils–missions remplaçant un SaaS à 12 k€/mois",
+        "Développement d’un assistant FastMCP avec 170+ tools métiers",
+        "Industrialisation de 300+ tables via Airbyte et pipelines dbt modulaires",
+        "Extraction OCR avec Document AI pour une offre client",
       ],
       details: [
         {
           title: "Produits IA",
           items: [
-            "Ajout à Talent Search d’une analyse des forces et axes d’amélioration et d’un benchmark des TJM.",
-            "Construction de RatePricer avec Qwen-3, PCA et CatBoost/LightGBM, atteignant 80 % de précision métier.",
-            "Création d’un référentiel à partir de plus de 300 000 tags métiers par clustering et enrichissement LLM.",
-            "Conception d’un agent de sourcing multi-source couvrant collecte, parsing, déduplication, scoring et indexation.",
+            "Analyse des forces et benchmark TJM ajoutés à Talent Search",
+            "RatePricer à 80 % de précision métier avec CatBoost/LightGBM",
+            "Référentiel de 300K tags métiers par clustering et enrichissement LLM",
           ],
         },
         {
           title: "Plateforme data",
           items: [
-            "Création de datamarts Sales, Marketing et Operations.",
-            "Alimentation de dashboards Looker utilisés notamment pour AXA, EDF, Hermès et Manpower.",
+            "Datamarts Sales, Marketing et Operations",
+            "Dashboards Looker pour AXA, EDF, Hermès et Manpower",
           ],
         },
       ],
       technologies: ["Qwen-3", "Pinecone", "FastMCP", "Airbyte", "dbt", "BigQuery", "Looker"],
     },
     {
-      id: "freelance-ai-engineer",
+      id: "chu-metz-ai-engineer",
       title: "Freelance AI Engineer",
-      company: "CHU Metz et MAIF Assurance",
+      company: "CHU Metz",
       location: "Paris, France",
       period: "Septembre 2024 — Février 2025",
       startDate: "2024-09",
       endDate: "2025-02",
       description:
-        "En tant qu’ingénieur freelance, j’ai aidé des équipes de santé et d’assurance à passer d’initiatives data dispersées à des fondations cloud et IA sécurisées et utilisables. J’ai travaillé de l’architecture et la gouvernance jusqu’à l’automatisation et aux reportings métier.",
+        "Accompagnement du Head of Data pour livrer un socle cloud et IA sécurisé — analytics hospitaliers et exploration sémantique des données.",
       summary:
-        "Mise en place de fondations cloud, IA et analytics pour des équipes de santé et d’assurance.",
+        "Mise en place d’un socle cloud, analytics et données sémantiques pour des équipes de santé.",
       achievements: [
-        "Travail direct avec le Head of Data du CHU sur l’architecture cible, les besoins et les priorités Data/IA.",
-        "Configuration de la gouvernance GCP et de Microsoft Fabric pour des usages analytics sécurisés.",
-        "Mise en place de Qdrant et d’un chatbot basé sur les embeddings pour explorer les données métiers.",
-        "Automatisation du processus trimestriel d’intégration et nettoyage de la MAIF sur trois secteurs d’assurance.",
-        "Création d’un dashboard Power BI couvrant plus de 40 indicateurs techniques.",
+        "Alignement de l’architecture Data/IA et des priorités avec la direction data",
+        "Sécurisation du tenant GCP avec IAM et authentification multi-facteurs",
+        "Déploiement d’ADF et Microsoft Fabric avec Power BI Copilot activé",
+        "Chatbot Qdrant + embeddings pour l’exploration des données en langage naturel",
       ],
-      details: [
-        {
-          title: "CHU Metz",
-          items: [
-            "Configuration du tenant GCP, des rôles IAM et du MFA.",
-            "Déploiement d’Azure Data Factory et Microsoft Fabric avec activation de Power BI Copilot.",
-            "Construction d’une base Qdrant et d’un chatbot OpenAI pour les données métiers.",
-          ],
-        },
-        {
-          title: "MAIF Assurance",
-          items: [
-            "Automatisation de l’intégration et du nettoyage trimestriels par macros VBA.",
-            "Harmonisation des données Automobile, Construction et IRD.",
-            "Consolidation des provisions et résultats techniques par secteur et réseau dans Power BI.",
-          ],
-        },
+      details: [],
+      technologies: ["GCP", "Azure Data Factory", "Microsoft Fabric", "Qdrant", "OpenAI", "Power BI"],
+    },
+    {
+      id: "maif-data-analytics-engineer",
+      title: "Freelance Data Analytics Engineer",
+      company: "MAIF Assurance",
+      location: "Paris, France",
+      period: "Septembre 2024 — Février 2025",
+      startDate: "2024-09",
+      endDate: "2025-02",
+      description:
+        "Automatisation de l’intégration trimestrielle des données assurance et mise à disposition de 40+ indicateurs techniques dans Power BI.",
+      summary:
+        "Automatisation de l’intégration, du nettoyage et du reporting d’indicateurs techniques assurance.",
+      achievements: [
+        "Automatisation de l’intégration et du nettoyage trimestriels par macros VBA",
+        "Harmonisation des données Automobile, Construction et IRD",
+        "Consolidation des provisions et résultats techniques par secteur dans Power BI",
       ],
-      technologies: ["GCP", "Azure Data Factory", "Microsoft Fabric", "Qdrant", "OpenAI", "Power BI", "VBA"],
+      details: [],
+      technologies: ["VBA", "Power BI", "Nettoyage data", "Intégration data"],
     },
     {
       id: "societe-generale-data-analytics-engineer",
@@ -485,23 +799,23 @@ export const frenchContent = {
       startDate: "2024-03",
       endDate: "2024-09",
       description:
-        "À la Société Générale, j’ai livré les modèles data et les fondations de reporting utilisées pour suivre la performance de sept filières et 21 centres de services. Le poste combinait automatisation de pipelines dbt, gouvernance des KPIs, conception de datamarts et accompagnement des équipes métiers.",
+        "Livraison de modèles data et reportings de performance sur sept filières et 21 centres de services à la Société Générale.",
       summary:
         "Construction de pipelines, datamarts et reportings de performance couvrant sept filières et 21 centres de services.",
       achievements: [
-        "Conception de pipelines dbt automatisés sur BigQuery/GCP pour le reporting de performance.",
-        "Modélisation des ratios OPE, OPP, FIP et FPE pour standardiser la mesure de performance.",
-        "Automatisation de dashboards MicroStrategy et Power BI et réduction des mises à jour manuelles.",
-        "Construction de datamarts de suivi des crédits professionnels et entreprises.",
-        "Définition et documentation de KPIs stratégiques avec les Business Analysts et managers.",
+        "Pipelines dbt automatisés sur BigQuery/GCP pour le reporting de performance",
+        "Standardisation des ratios OPE, OPP, FIP et FPE sur les filières",
+        "Automatisation des dashboards MicroStrategy et Power BI",
+        "Datamarts de suivi des crédits professionnels et entreprises",
+        "Définition des KPIs stratégiques avec les Business Analysts et managers",
       ],
       details: [
         {
           title: "Livraison et accompagnement",
           items: [
-            "Mise en place d’indicateurs pour les successions et les transferts/prélèvements.",
-            "Traitement des demandes ad hoc et accompagnement des équipes métiers.",
-            "Accompagnement des stagiaires et alternants sur MicroStrategy.",
+            "Indicateurs successions et transferts/prélèvements",
+            "Reporting ad hoc et accompagnement des équipes métiers",
+            "Mentorat de stagiaires sur MicroStrategy",
           ],
         },
       ],
@@ -516,19 +830,19 @@ export const frenchContent = {
       startDate: "2023-06",
       endDate: "2023-09",
       description:
-        "À l’ETIS Lab, j’ai étudié le passage de réseaux de neurones de vision de prototypes logiciels à une inférence FPGA efficace. Le travail couvrait le développement des modèles, le traitement d’image et l’optimisation orientée matériel.",
+        "Recherche sur le déploiement de réseaux de vision — du prototype logiciel à l’inférence FPGA avec une latence 3× plus faible.",
       summary:
         "Développement et optimisation de réseaux de neurones de vision pour déploiement logiciel et FPGA.",
       achievements: [
-        "Développement de CNN pour la reconnaissance de chiffres, la classification et la segmentation.",
-        "Implémentation de LeNet-5 en PyTorch et TensorFlow puis portage en C++/FPGA.",
-        "Atteinte de 97 % de précision et 43 images par seconde avec l’inférence optimisée HLS.",
-        "Réduction de la latence par un facteur trois face à la version logicielle.",
+        "CNN pour reconnaissance de chiffres, classification et segmentation",
+        "Portage de LeNet-5 de PyTorch/TensorFlow vers C++/FPGA",
+        "97 % de précision à 43 images/s avec optimisation HLS",
+        "Latence réduite de 3× par rapport au baseline logiciel",
       ],
       details: [
         {
           title: "Benchmark",
-          items: ["Mesure de 0,0234 seconde sur FPGA contre 0,0741 seconde en logiciel."],
+          items: ["0,023 s sur FPGA vs 0,074 s en logiciel sur le workload de référence"],
         },
       ],
       technologies: ["PyTorch", "TensorFlow", "C++", "FPGA", "HLS", "Computer Vision"],
@@ -542,21 +856,21 @@ export const frenchContent = {
       startDate: "2022-06",
       endDate: "2022-09",
       description:
-        "À la Préfecture de Taza, j’ai transformé le reporting RH récurrent en un flux data automatisé pour environ 300 agents. Le dispositif reliait collecte, nettoyage, calcul des KPIs et rafraîchissement Power BI afin de remplacer les mises à jour manuelles par une information fiable et à jour.",
+        "Transformation du reporting RH récurrent en flux automatisé pour ~300 agents — de Typeform aux dashboards Power BI.",
       summary:
         "Automatisation de la collecte RH, du calcul de KPIs et du reporting Power BI pour environ 300 agents.",
       achievements: [
-        "Automatisation du suivi de la rétention, du turnover, de l’absentéisme et des dossiers agents.",
-        "Conception de dashboards démographiques à actualisation dynamique.",
-        "Connexion de bout en bout des webhooks Typeform, scripts Cloud Run, mises à jour SQL et rafraîchissements Power BI.",
-        "Création de pipelines Python pour le nettoyage et le calcul de scores par équipe.",
+        "Suivi automatisé de la rétention, du turnover, de l’absentéisme et des dossiers agents",
+        "Dashboards démographiques à actualisation dynamique",
+        "Chaîne Typeform → Cloud Run → SQL → Power BI de bout en bout",
+        "Pipelines Python pour nettoyage et scoring par équipe",
       ],
       details: [
         {
           title: "Flux automatisé",
           items: [
-            "Réception des réponses Typeform par webhooks.",
-            "Exécution des scripts Cloud Run, mise à jour SQL, recalcul des KPIs et rafraîchissement Power BI.",
+            "Ingestion Typeform par webhooks vers Cloud Run",
+            "Recalcul des KPIs et rafraîchissement Power BI à chaque collecte",
           ],
         },
       ],
@@ -754,6 +1068,19 @@ export const frenchContent = {
       category: "AI Engineering",
       tags: ["Bases vectorielles", "RAG", "GenAI", "Embeddings", "Infrastructure IA"],
       url: "https://medium.com/@nasrmohammi/how-to-choose-the-right-vector-database-as-the-foundation-of-your-ai-stack-a99eef6924e8",
+      format: "article",
+    },
+    {
+      id: "etis-fpga-internship-report",
+      title: "Inférence CNN/VHDL sur FPGA — rapport ETIS Lab",
+      excerpt:
+        "Rapport complet sur le déploiement de LeNet-5 sur Xilinx Zynq-7000 : expérimentations PyTorch/TensorFlow, portage VHDL/HLS et benchmarks software vs FPGA sur MNIST.",
+      readTime: "PDF",
+      date: "2023-09-01",
+      category: "Recherche",
+      tags: ["VHDL", "FPGA", "CNN", "LeNet-5", "HLS", "Computer Vision"],
+      url: "/reports/etis-lab-fpga-cnn-inference-report.pdf",
+      format: "pdf",
     },
   ],
   labs: [
@@ -824,17 +1151,21 @@ export const frenchContent = {
       },
     },
     work: {
-      eyebrow: "Réalisations",
+      eyebrow: "Travaux sélectionnés",
       title: "Des systèmes Data & IA évalués par ce qu’ils transforment.",
       introduction:
         "Une sélection de produits IA, recherche sémantique, interfaces agentiques et plateformes data cloud en production.",
       labsTitle: "Labs et explorations antérieures",
+      timelineLabel: "Fil chronologique",
+      detailsLabel: "Lire l’étude de cas",
+      hideDetailsLabel: "Masquer l’étude de cas",
       contextLabel: "Contexte",
-      challengeLabel: "Problème",
-      roleLabel: "Rôle",
-      solutionLabel: "Solution",
-      highlightsLabel: "Points clés",
-      outcomesLabel: "Résultats",
+      challengeLabel: "Enjeu",
+      roleLabel: "Mon rôle",
+      overviewLabel: "Vue d’ensemble",
+      builtLabel: "Ce que j’ai construit",
+      scopeLabel: "Périmètre",
+      impactLabel: "Impact",
       technologiesLabel: "Technologies",
     },
     experience: {
@@ -843,6 +1174,10 @@ export const frenchContent = {
       introduction:
         "Un parcours chronologique des systèmes, produits et équipes que j’ai contribué à faire avancer.",
       detailsLabel: "Plus de détails",
+      hideDetailsLabel: "Masquer les détails",
+      highlightsLabel: "Résultats clés",
+      viewWorkLabel: "Voir les travaux sélectionnés",
+      timelineLabel: "Fil chronologique",
     },
     about: {
       eyebrow: "À propos",
@@ -866,6 +1201,7 @@ export const frenchContent = {
       introduction:
         "Décisions techniques, arbitrages d’infrastructure et enseignements tirés de la production.",
       readLabel: "Lire sur Medium",
+      downloadLabel: "Télécharger le rapport (PDF)",
     },
   },
   contact: {

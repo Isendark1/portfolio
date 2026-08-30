@@ -42,6 +42,8 @@ describe("about page", () => {
   it("keeps verified certification credential links", () => {
     render(<AboutPage locale="en" content={getContent("en")} />)
 
+    expect(screen.getAllByAltText("Hugging Face logo").length).toBeGreaterThanOrEqual(1)
+    expect(screen.getByAltText("dbt Labs logo")).toBeInTheDocument()
     expect(
       screen.getByRole("link", { name: /dbt fundamentals/i }),
     ).toHaveAttribute(
@@ -63,5 +65,13 @@ describe("writing page", () => {
     )
     expect(screen.queryByRole("form")).not.toBeInTheDocument()
     expect(screen.queryByLabelText(/newsletter|subscribe/i)).not.toBeInTheDocument()
+  })
+
+  it("exposes the ETIS FPGA report as a PDF download", () => {
+    render(<WritingPage locale="en" content={getContent("en")} />)
+
+    expect(
+      screen.getByRole("link", { name: /download report \(pdf\)/i }),
+    ).toHaveAttribute("href", "/reports/etis-lab-fpga-cnn-inference-report.pdf")
   })
 })

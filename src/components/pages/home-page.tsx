@@ -2,11 +2,13 @@ import Image from "next/image"
 import Link from "next/link"
 
 import { getCareerRoles, type Locale, type PortfolioContent } from "@/content"
+import { isEditorialProofImage } from "@/content/media"
 import { CapabilityGrid } from "@/components/sections/capability-grid"
 import { CaseStudyCard } from "@/components/sections/case-study-card"
-import { HeroSystemMap } from "@/components/sections/hero-system-map"
 import { MetricStrip } from "@/components/sections/metric-strip"
 import { buttonVariants } from "@/components/ui/button"
+import { EditorialImage } from "@/components/ui/editorial-image"
+import { ReportDownloadLink } from "@/components/ui/report-download-link"
 import { localizePath } from "@/lib/locale"
 import { cn } from "@/lib/utils"
 
@@ -78,41 +80,36 @@ export function HomePage({ locale, content }: HomePageProps) {
                 {profile.freelanceCta}
               </Link>
             </div>
-            <div className="relative aspect-square max-w-xs overflow-hidden rounded-xl border border-border lg:hidden">
+            <MetricStrip metrics={metrics} />
+            <div
+              data-testid="hero-portrait"
+              className="relative aspect-square w-full max-w-xs overflow-hidden rounded-xl border border-border lg:hidden"
+            >
               <Image
                 src={profile.portrait}
                 alt={profile.portraitAlt}
                 fill
                 sizes="20rem"
-                className="object-cover object-[center_18%]"
+                className="object-cover object-[50%_20%]"
                 priority
               />
             </div>
           </div>
-          <div className="flex flex-col gap-6 lg:col-span-5">
-            <div className="relative hidden aspect-square max-h-96 max-w-sm overflow-hidden rounded-xl border border-border lg:block">
+          <div className="flex flex-col gap-6 lg:col-span-5 lg:items-end">
+            <div
+              data-testid="hero-portrait"
+              className="relative hidden aspect-square w-full max-w-sm overflow-hidden rounded-xl border border-border lg:block"
+            >
               <Image
                 src={profile.portrait}
                 alt={profile.portraitAlt}
                 fill
                 sizes="24rem"
-                className="object-cover object-[center_18%]"
+                className="object-cover object-[50%_20%]"
                 priority
               />
             </div>
-            <HeroSystemMap
-              capabilities={capabilities}
-              metrics={metrics}
-              labels={pages.home.systemMap}
-            />
           </div>
-        </div>
-      </section>
-
-      <section className="section-enter border-b border-border py-16 lg:py-20">
-        <div className="container flex flex-col gap-10">
-          <SectionHeading title={pages.home.evidenceTitle} />
-          <MetricStrip metrics={metrics} />
         </div>
       </section>
 
@@ -178,8 +175,17 @@ export function HomePage({ locale, content }: HomePageProps) {
           <ol className="grid gap-8 lg:grid-cols-2">
             {careerSnapshot.map((role, index) => (
               <li key={role.id} className="flex flex-col gap-4 border-t border-border pt-6">
+                {role.organisationImage &&
+                isEditorialProofImage(role.organisationImage) &&
+                (index === 0 || careerSnapshot[index - 1]?.organisation !== role.organisation) ? (
+                  <EditorialImage
+                    image={role.organisationImage}
+                    layout="compact"
+                    className="max-w-md"
+                  />
+                ) : null}
                 <p className="font-mono text-xs uppercase tracking-[0.14em] text-accent">
-                  {String(index + 1).padStart(2, "0")} · {role.period}
+                  {role.organisation} · {role.period}
                 </p>
                 <h3 className="font-display text-2xl font-semibold tracking-tight">
                   {role.title}
@@ -221,14 +227,24 @@ export function HomePage({ locale, content }: HomePageProps) {
                   {article.title}
                 </h3>
                 <p className="max-w-3xl leading-7 text-muted-foreground">{article.excerpt}</p>
-                <a
-                  href={article.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={cn(buttonVariants({ variant: "ghost" }), "self-start")}
-                >
-                  {content.pages.writing.readLabel}
-                </a>
+                {article.format === "pdf" ? (
+                  <ReportDownloadLink
+                    report={{
+                      href: article.url,
+                      label: content.pages.writing.downloadLabel,
+                    }}
+                    className={cn(buttonVariants({ variant: "ghost" }), "self-start px-0")}
+                  />
+                ) : (
+                  <a
+                    href={article.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={cn(buttonVariants({ variant: "ghost" }), "self-start")}
+                  >
+                    {content.pages.writing.readLabel}
+                  </a>
+                )}
               </li>
             ))}
           </ul>

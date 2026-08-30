@@ -8,6 +8,9 @@ out/
 # env files
 .env
 .env.local
+.env.development.local
+.env.test.local
+.env.production.local
 .env.*.local
 
 # logs
@@ -15,28 +18,50 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
-node_modules/
-# editor
+*.log
+
+# editor / IDE
 .vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
 .DS_Store
+Thumbs.db
 
 # testing
 coverage/
 .nyc_output/
-
-# misc
-Thumbs.db
-*.tgz
-*.tar.gz
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+tests/screenshots/
 
 # typescript
 *.tsbuildinfo
-next-env.d.ts
 
 # cache
 .cache/
 .parcel-cache/
+.turbo/
 
-# temporary folders
+# deployment
+.vercel/
+
+# local tooling
+.superpowers/
+
+# working copies of assets already published under public/
+/CV_NASRALLAH_Anglais.pdf
+/CV_NASRALLAH_FRANCAIS.pdf
+/Stage_RAPPORT.pdf
+
+# misc
 tmp/
 temp/
+*.tgz
+*.tar.gz
+*.pem

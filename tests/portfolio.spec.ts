@@ -44,7 +44,7 @@ test.describe("portfolio smoke", () => {
     await page.goto("/")
     await page.getByRole("button", { name: /open menu/i }).click()
     await expect(page.getByRole("dialog", { name: /primary navigation/i })).toBeVisible()
-    await expect(page.getByRole("dialog").getByRole("link", { name: "Work" })).toBeVisible()
+    await expect(page.getByRole("dialog").getByRole("link", { name: "Selected work" })).toBeVisible()
   })
 
   test("shows desktop navigation at 1440px", async ({ page }) => {

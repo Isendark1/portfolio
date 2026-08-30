@@ -1,5 +1,10 @@
 import Image from "next/image"
 import type { Locale, PortfolioContent } from "@/content"
+import { isEditorialProofImage } from "@/content/media"
+import { buildWorkTimelineItems } from "@/lib/timeline-items"
+import { PageWithTimeline } from "@/components/layout/page-with-timeline"
+import { EditorialImage } from "@/components/ui/editorial-image"
+import { CaseStudyEntry } from "@/components/work/case-study-entry"
 import { Badge } from "@/components/ui/badge"
 
 import { PageIntro } from "./page-intro"
@@ -12,6 +17,14 @@ type WorkPageProps = {
 export function WorkPage({ content }: WorkPageProps) {
   const { pages, caseStudies, labs, professionalContexts } = content
   const copy = pages.work
+  const timelineItems = buildWorkTimelineItems(professionalContexts, caseStudies)
+  const caseStudyLabels = {
+    overviewLabel: copy.overviewLabel,
+    builtLabel: copy.builtLabel,
+    scopeLabel: copy.scopeLabel,
+    detailsLabel: copy.detailsLabel,
+    hideDetailsLabel: copy.hideDetailsLabel,
+  }
 
   return (
     <div className="flex flex-col">
@@ -21,57 +34,93 @@ export function WorkPage({ content }: WorkPageProps) {
         introduction={copy.introduction}
       />
 
-      <div className="container flex flex-col">
-        {professionalContexts.map((context, contextIndex) => {
-          const studies = context.caseStudyIds
-            .map((id) => caseStudies.find((study) => study.id === id))
-            .filter((study): study is (typeof caseStudies)[number] => Boolean(study))
-          return (
-          <section key={context.id} className="border-b border-border py-14 first:pt-0 lg:py-20">
-            <header className="mb-10 flex flex-col gap-5 rounded-xl border border-border bg-muted/30 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-              <div className="flex items-center gap-4">
-                {context.logo ? <span className="grid size-14 shrink-0 place-items-center rounded-lg border border-border bg-white p-2"><Image src={context.logo.src} alt={context.logo.alt} width={48} height={40} className="max-h-9 w-auto object-contain" /></span> : null}
-                <div><p className="font-mono text-xs uppercase tracking-[0.16em] text-accent">{String(contextIndex + 1).padStart(2, "0")} · {context.period}</p><h2 className="mt-1 font-display text-3xl font-semibold tracking-tight">{context.name}</h2>{context.detail ? <p className="text-muted-foreground">{context.detail}</p> : null}</div>
-              </div>
-              <p className="max-w-xl text-sm leading-6 text-muted-foreground">{context.summary}</p>
-            </header>
-            <ol className="flex flex-col">
-        {studies.map((study, index) => (
-          <li
-            key={study.id}
-            id={study.id}
-            className="grid gap-8 border-b border-border py-16 lg:grid-cols-12 lg:py-20"
-          >
-            <div className="flex flex-col gap-4 lg:col-span-4">
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-accent">
-                {String(index + 1).padStart(2, "0")}
-              </p>
-              <h2 className="font-display text-3xl font-semibold tracking-tight">
-                {study.title}
-              </h2>
-              <div className="flex flex-wrap gap-2">
-                {study.technologies.map((technology) => (
-                  <Badge key={technology} variant="outline">
-                    {technology}
-                  </Badge>
-                ))}
-              </div>
-            </div>
-            <div className="flex flex-col gap-8 lg:col-span-8">
-              <WorkBlock label={copy.contextLabel} body={study.context} />
-              <WorkBlock label={copy.challengeLabel} body={study.challenge} />
-              <WorkBlock label={copy.roleLabel} body={study.role} />
-              <WorkBlock label={copy.solutionLabel} body={study.solution} />
-              <WorkList label={copy.highlightsLabel} items={study.highlights} />
-              <WorkList label={copy.outcomesLabel} items={study.outcomes} />
-            </div>
-          </li>
-        ))}
-            </ol>
-          </section>
-          )
-        })}
-      </div>
+      <PageWithTimeline items={timelineItems} timelineLabel={copy.timelineLabel}>
+        <div className="flex flex-col">
+          {professionalContexts.map((context) => {
+            const studies = context.caseStudyIds
+              .map((id) => caseStudies.find((study) => study.id === id))
+              .filter((study): study is (typeof caseStudies)[number] => Boolean(study))
+            const proofImage =
+              context.image && isEditorialProofImage(context.image) ? context.image : undefined
+            const gallery =
+              context.gallery?.filter((item) => isEditorialProofImage(item)) ?? []
+            const hasEvidence = Boolean(proofImage) || gallery.length > 0
+            const multiStudy = studies.length > 1
+
+            return (
+              <section
+                key={context.id}
+                id={context.id}
+                className="border-b border-border py-10 last:border-b-0 lg:py-14"
+              >
+                <header className="mb-6 flex flex-col gap-5 lg:mb-8">
+                  <div className="flex min-w-0 flex-col gap-3 border-l-2 border-accent pl-4 sm:pl-5">
+                    <div className="flex min-w-0 items-center gap-3">
+                      {context.logo ? (
+                        <span className="grid size-10 shrink-0 place-items-center rounded-md border border-border bg-white p-1.5">
+                          <Image
+                            src={context.logo.src}
+                            alt={context.logo.alt}
+                            width={32}
+                            height={32}
+                            className="max-h-7 w-auto object-contain"
+                          />
+                        </span>
+                      ) : null}
+                      <div className="min-w-0">
+                        <p className="font-mono text-xs uppercase tracking-[0.16em] text-accent">
+                          {context.period}
+                        </p>
+                        <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+                          {context.name}
+                        </h2>
+                        {context.detail ? (
+                          <p className="mt-0.5 text-sm text-muted-foreground">{context.detail}</p>
+                        ) : null}
+                      </div>
+                    </div>
+                    <p className="max-w-3xl text-sm leading-7 text-muted-foreground">
+                      {context.summary}
+                    </p>
+                  </div>
+
+                  {hasEvidence ? (
+                    <div className="flex flex-col gap-3 border-t border-border pt-5">
+                      {proofImage ? (
+                        <EditorialImage
+                          image={proofImage}
+                          layout={multiStudy ? "compact" : "feature"}
+                          priority={context.id === "opteamis"}
+                          className={multiStudy ? "max-w-md" : "w-full max-w-4xl"}
+                        />
+                      ) : null}
+                    {gallery.length > 0 ? (
+                      <div
+                        className={
+                          multiStudy
+                            ? "grid max-w-2xl items-stretch gap-3 sm:grid-cols-2"
+                            : "grid w-full max-w-4xl items-stretch gap-4 sm:grid-cols-2"
+                        }
+                      >
+                        {gallery.map((item) => (
+                          <EditorialImage key={item.src} image={item} layout="pair" />
+                        ))}
+                      </div>
+                    ) : null}
+                    </div>
+                  ) : null}
+                </header>
+
+                <div className="flex flex-col">
+                  {studies.map((study) => (
+                    <CaseStudyEntry key={study.id} study={study} labels={caseStudyLabels} />
+                  ))}
+                </div>
+              </section>
+            )
+          })}
+        </div>
+      </PageWithTimeline>
 
       <section className="bg-muted/40 py-16 lg:py-20">
         <div className="container flex flex-col gap-10">
@@ -80,7 +129,10 @@ export function WorkPage({ content }: WorkPageProps) {
           </h2>
           <ul className="grid gap-6 md:grid-cols-2">
             {labs.map((project) => (
-              <li key={project.id} className="flex flex-col gap-3 border border-border bg-background p-5">
+              <li
+                key={project.id}
+                className="flex flex-col gap-3 border border-border bg-background p-5"
+              >
                 <h3 className="font-display text-xl font-semibold">{project.title}</h3>
                 <p className="text-sm leading-6 text-muted-foreground">{project.description}</p>
                 <div className="flex flex-wrap gap-2">
@@ -103,34 +155,6 @@ export function WorkPage({ content }: WorkPageProps) {
           </ul>
         </div>
       </section>
-    </div>
-  )
-}
-
-function WorkBlock({ label, body }: { label: string; body: string }) {
-  return (
-    <div className="flex flex-col gap-2">
-      <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
-        {label}
-      </p>
-      <p className="max-w-3xl leading-7">{body}</p>
-    </div>
-  )
-}
-
-function WorkList({ label, items }: { label: string; items: string[] }) {
-  return (
-    <div className="flex flex-col gap-3">
-      <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
-        {label}
-      </p>
-      <ul className="flex flex-col gap-2">
-        {items.map((item) => (
-          <li key={item} className="border-l border-border pl-4 leading-7">
-            {item}
-          </li>
-        ))}
-      </ul>
     </div>
   )
 }

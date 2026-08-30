@@ -25,20 +25,19 @@ describe("portfolio content", () => {
   it("groups career roles without losing chronological entries", () => {
     const content = getContent("en")
     const opteamis = content.experience.find(({ id }) => id === "opteamis")
-    const freelance = content.experience.find(({ id }) => id === "freelance")
+    const chuMetz = content.experience.find(({ id }) => id === "chu-metz")
+    const maif = content.experience.find(({ id }) => id === "maif-insurance")
 
     expect(opteamis?.roles.map(({ id }) => id)).toEqual([
       "opteamis-data-ai-lead",
       "opteamis-data-ai-engineer",
     ])
-    expect(freelance?.engagements.map(({ id }) => id)).toEqual([
-      "chu-metz",
-      "maif-insurance",
-    ])
-    expect(getCareerRoles(content)).toHaveLength(6)
+    expect(chuMetz?.roles.map(({ id }) => id)).toEqual(["chu-metz-ai-engineer"])
+    expect(maif?.roles.map(({ id }) => id)).toEqual(["maif-data-analytics-engineer"])
+    expect(getCareerRoles(content)).toHaveLength(7)
   })
 
-  it("keeps Work multi-context while retaining every Opteamis case study", () => {
+  it("keeps Work curated to high-signal engagements while retaining every Opteamis case study", () => {
     const content = getContent("en")
     const opteamis = content.professionalContexts.find(({ id }) => id === "opteamis")
 
@@ -51,10 +50,9 @@ describe("portfolio content", () => {
     ])
     expect(content.professionalContexts.map(({ id }) => id)).toEqual([
       "opteamis",
-      "freelance",
-      "societe-generale",
+      "chu-metz",
+      "maif-insurance",
       "etis-lab",
-      "taza-prefecture",
     ])
   })
 
@@ -78,7 +76,7 @@ describe("portfolio content", () => {
   })
 
   it("preserves verified supplementary content", () => {
-    expect(getContent("en").testimonials).toHaveLength(2)
+    expect(getContent("en").testimonials).toHaveLength(3)
     expect(getContent("en").testimonials[0].source).toBe("LinkedIn")
     expect(getContent("en").education[0].coursework.length).toBeGreaterThan(0)
     expect(

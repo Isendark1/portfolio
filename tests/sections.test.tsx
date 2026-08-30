@@ -52,6 +52,7 @@ describe("editorial sections", () => {
   it("presents capabilities in the content-defined heading order", () => {
     render(<CapabilityGrid capabilities={content.capabilities} />)
 
+    expect(screen.queryByText("01")).not.toBeInTheDocument()
     expect(screen.getAllByRole("heading", { level: 3 }).map(({ textContent }) => textContent)).toEqual([
       "AI Products",
       "Data Platforms",

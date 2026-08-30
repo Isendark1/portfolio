@@ -4,6 +4,7 @@ import { isEditorialProofImage } from "@/content/media"
 import { buildWorkTimelineItems } from "@/lib/timeline-items"
 import { PageWithTimeline } from "@/components/layout/page-with-timeline"
 import { EditorialImage } from "@/components/ui/editorial-image"
+import { ReportDownloadLink } from "@/components/ui/report-download-link"
 import { CaseStudyEntry } from "@/components/work/case-study-entry"
 import { Badge } from "@/components/ui/badge"
 
@@ -82,6 +83,9 @@ export function WorkPage({ content }: WorkPageProps) {
                     <p className="max-w-3xl text-sm leading-7 text-muted-foreground">
                       {context.summary}
                     </p>
+                    {context.report ? (
+                      <ReportDownloadLink report={context.report} />
+                    ) : null}
                   </div>
 
                   {hasEvidence ? (

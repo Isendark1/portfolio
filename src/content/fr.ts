@@ -542,7 +542,6 @@ export const frenchContent = {
         { value: "3×", label: "latence réduite", detail: "vs baseline software" },
       ],
       technologies: ["PyTorch", "TensorFlow", "C++", "FPGA", "HLS", "Computer Vision"],
-      report: contentReport("Télécharger le rapport (PDF)"),
       featured: false,
     },
     {

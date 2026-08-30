@@ -12,7 +12,11 @@ describe("work page", () => {
     render(<WorkPage locale="en" content={content} />)
 
     const titles = content.professionalContexts.flatMap(({ caseStudyIds }) =>
-      caseStudyIds.map((id) => content.caseStudies.find((study) => study.id === id)?.title),
+      caseStudyIds.map((id) => {
+        const study = content.caseStudies.find((item) => item.id === id)
+        expect(study).toBeDefined()
+        return study!.title
+      }),
     )
     expect(titles).toHaveLength(8)
     expect(titles.every(Boolean)).toBe(true)
@@ -64,13 +68,10 @@ describe("work page", () => {
     expect(screen.getByText(/Deployed across/i)).toBeInTheDocument()
     expect(screen.getByText(/AXA · EDF · Hermès · Manpower/)).toBeInTheDocument()
 
-    const etisStudy = document.getElementById("etis-fpga-inference")
-    expect(etisStudy).toBeTruthy()
-    await user.click(
-      within(etisStudy as HTMLElement).getByRole("button", { name: /read case study/i }),
-    )
+    const etisContext = document.getElementById("etis-lab")
+    expect(etisContext).toBeTruthy()
     expect(
-      screen.getByRole("link", { name: /download report \(pdf\)/i }),
+      within(etisContext as HTMLElement).getByRole("link", { name: /download report \(pdf\)/i }),
     ).toHaveAttribute("href", "/reports/etis-lab-fpga-cnn-inference-report.pdf")
   })
 })

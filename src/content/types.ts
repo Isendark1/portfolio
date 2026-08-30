@@ -167,6 +167,7 @@ export type ProfessionalContext = {
   logo?: BrandMark
   image?: ContextImage
   gallery?: ContextImage[]
+  report?: ContentReport
   caseStudyIds: string[]
   compact: boolean
 }

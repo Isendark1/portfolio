@@ -447,7 +447,6 @@ export const englishContent = {
         { value: "3×", label: "lower latency", detail: "vs software baseline" },
       ],
       technologies: ["PyTorch", "TensorFlow", "C++", "FPGA", "HLS", "Computer Vision"],
-      report: contentReport("Download report (PDF)"),
       featured: false,
     },
     {

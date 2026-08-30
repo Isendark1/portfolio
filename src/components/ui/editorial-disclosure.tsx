@@ -38,7 +38,7 @@ export function EditorialDisclosure({
   return (
     <Accordion
       className={cn(isAction ? "mt-2" : "mt-3", className)}
-      onValueChange={(next) => onOpenChange?.(next === value)}
+      onValueChange={(next) => onOpenChange?.(next.includes(value))}
     >
       <AccordionItem value={value} className="border-0">
         <AccordionTrigger

@@ -1,7 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 
-import type { Locale, PortfolioContent } from "@/content"
+import { getCareerRoles, type Locale, type PortfolioContent } from "@/content"
 import { CapabilityGrid } from "@/components/sections/capability-grid"
 import { CaseStudyCard } from "@/components/sections/case-study-card"
 import { HeroSystemMap } from "@/components/sections/hero-system-map"
@@ -40,10 +40,10 @@ function SectionHeading({
 }
 
 export function HomePage({ locale, content }: HomePageProps) {
-  const { profile, pages, metrics, caseStudies, testimonials, experience, capabilities, articles } =
+  const { profile, pages, metrics, caseStudies, testimonials, capabilities, articles } =
     content
   const featuredStudies = caseStudies.filter((study) => study.featured).slice(0, 3)
-  const careerSnapshot = experience.slice(0, 2)
+  const careerSnapshot = getCareerRoles(content).slice(0, 2)
   const selectedArticles = articles.slice(0, 2)
   const hireHref = localizePath("/contact", locale)
   const freelanceHref = `${localizePath("/contact", locale)}?intent=freelance`
@@ -78,25 +78,25 @@ export function HomePage({ locale, content }: HomePageProps) {
                 {profile.freelanceCta}
               </Link>
             </div>
-            <div className="relative aspect-[4/5] max-w-xs overflow-hidden rounded-xl border border-border lg:hidden">
+            <div className="relative aspect-square max-w-xs overflow-hidden rounded-xl border border-border lg:hidden">
               <Image
                 src={profile.portrait}
                 alt={profile.portraitAlt}
                 fill
                 sizes="20rem"
-                className="object-cover"
+                className="object-cover object-[center_18%]"
                 priority
               />
             </div>
           </div>
           <div className="flex flex-col gap-6 lg:col-span-5">
-            <div className="relative hidden aspect-[4/5] max-h-80 overflow-hidden rounded-xl border border-border lg:block">
+            <div className="relative hidden aspect-square max-h-96 max-w-sm overflow-hidden rounded-xl border border-border lg:block">
               <Image
                 src={profile.portrait}
                 alt={profile.portraitAlt}
                 fill
                 sizes="24rem"
-                className="object-cover"
+                className="object-cover object-[center_18%]"
                 priority
               />
             </div>
@@ -125,8 +125,8 @@ export function HomePage({ locale, content }: HomePageProps) {
               label: pages.home.impactLinkLabel,
             }}
           />
-          <div className="grid gap-6 lg:grid-cols-3">
-            {featuredStudies.map((caseStudy) => (
+          <div className="grid gap-6 lg:grid-cols-2">
+            {featuredStudies.map((caseStudy, index) => (
               <CaseStudyCard
                 key={caseStudy.id}
                 caseStudy={caseStudy}
@@ -136,6 +136,7 @@ export function HomePage({ locale, content }: HomePageProps) {
                   role: pages.home.roleLabel,
                   outcome: pages.home.outcomeLabel,
                 }}
+                className={index === 0 ? "lg:col-span-2" : undefined}
               />
             ))}
           </div>
@@ -184,8 +185,8 @@ export function HomePage({ locale, content }: HomePageProps) {
                   {role.title}
                 </h3>
                 <p className="text-muted-foreground">
-                  {role.company}
-                  {role.companyDetail ? ` · ${role.companyDetail}` : ""}
+                  {role.organisation}
+                  {role.organisationDetail ? ` · ${role.organisationDetail}` : ""}
                 </p>
                 <p className="leading-7">{role.summary}</p>
               </li>

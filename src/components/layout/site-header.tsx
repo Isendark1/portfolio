@@ -108,7 +108,12 @@ export function SiteHeader({ locale, navigation }: SiteHeaderProps) {
               <MenuIcon />
               <span className="sr-only">{navigation.openMenuLabel}</span>
             </SheetTrigger>
-            <SheetContent side="right" showCloseButton={false} className="w-full">
+            <SheetContent
+              side="right"
+              showCloseButton={false}
+              className="w-full"
+              aria-label={navigation.primaryLabel}
+            >
               <SheetHeader className="flex-row items-center justify-between border-b border-border">
                 <SheetTitle>{navigation.primaryLabel}</SheetTitle>
                 <Button

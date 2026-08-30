@@ -1,3 +1,4 @@
+import Image from "next/image"
 import type { Locale, PortfolioContent } from "@/content"
 import { Badge } from "@/components/ui/badge"
 
@@ -9,7 +10,7 @@ type WorkPageProps = {
 }
 
 export function WorkPage({ content }: WorkPageProps) {
-  const { pages, caseStudies, labs } = content
+  const { pages, caseStudies, labs, professionalContexts } = content
   const copy = pages.work
 
   return (
@@ -20,8 +21,22 @@ export function WorkPage({ content }: WorkPageProps) {
         introduction={copy.introduction}
       />
 
-      <ol className="container flex flex-col">
-        {caseStudies.map((study, index) => (
+      <div className="container flex flex-col">
+        {professionalContexts.map((context, contextIndex) => {
+          const studies = context.caseStudyIds
+            .map((id) => caseStudies.find((study) => study.id === id))
+            .filter((study): study is (typeof caseStudies)[number] => Boolean(study))
+          return (
+          <section key={context.id} className="border-b border-border py-14 first:pt-0 lg:py-20">
+            <header className="mb-10 flex flex-col gap-5 rounded-xl border border-border bg-muted/30 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+              <div className="flex items-center gap-4">
+                {context.logo ? <span className="grid size-14 shrink-0 place-items-center rounded-lg border border-border bg-white p-2"><Image src={context.logo.src} alt={context.logo.alt} width={48} height={40} className="max-h-9 w-auto object-contain" /></span> : null}
+                <div><p className="font-mono text-xs uppercase tracking-[0.16em] text-accent">{String(contextIndex + 1).padStart(2, "0")} · {context.period}</p><h2 className="mt-1 font-display text-3xl font-semibold tracking-tight">{context.name}</h2>{context.detail ? <p className="text-muted-foreground">{context.detail}</p> : null}</div>
+              </div>
+              <p className="max-w-xl text-sm leading-6 text-muted-foreground">{context.summary}</p>
+            </header>
+            <ol className="flex flex-col">
+        {studies.map((study, index) => (
           <li
             key={study.id}
             id={study.id}
@@ -52,7 +67,11 @@ export function WorkPage({ content }: WorkPageProps) {
             </div>
           </li>
         ))}
-      </ol>
+            </ol>
+          </section>
+          )
+        })}
+      </div>
 
       <section className="bg-muted/40 py-16 lg:py-20">
         <div className="container flex flex-col gap-10">

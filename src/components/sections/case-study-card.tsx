@@ -4,6 +4,7 @@ import Link from "next/link"
 import type { CaseStudy } from "@/content"
 import { Badge } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
 import {
   Card,
   CardContent,
@@ -21,6 +22,7 @@ type CaseStudyCardProps = {
     role: string
     outcome: string
   }
+  className?: string
 }
 
 export function CaseStudyCard({
@@ -28,9 +30,10 @@ export function CaseStudyCard({
   href,
   actionLabel,
   labels,
+  className,
 }: CaseStudyCardProps) {
   return (
-    <article id={caseStudy.id} className="h-full">
+    <article id={caseStudy.id} className={cn("h-full min-w-0", className)}>
       <Card className="h-full transition-colors hover:ring-accent/40">
         <CardHeader>
           <CardTitle>
@@ -38,21 +41,31 @@ export function CaseStudyCard({
               {caseStudy.title}
             </h3>
           </CardTitle>
-          <CardDescription className="leading-6">{caseStudy.context}</CardDescription>
+          <CardDescription className="break-words leading-6">{caseStudy.context}</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-1 flex-col gap-6">
           <div className="flex flex-col gap-2">
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
               {labels.role}
             </p>
-            <p className="leading-6">{caseStudy.role}</p>
+            <p className="break-words leading-7">{caseStudy.role}</p>
           </div>
           <div className="flex flex-col gap-2">
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
               {labels.outcome}
             </p>
-            <p className="leading-6">{caseStudy.outcomes[0]}</p>
+            <p className="break-words leading-7">{caseStudy.outcomes[0]}</p>
           </div>
+          {caseStudy.proofPoints.length > 0 ? (
+            <div className="grid grid-cols-2 gap-3 border-y border-border py-4 sm:grid-cols-3">
+              {caseStudy.proofPoints.map((point) => (
+                <div key={`${caseStudy.id}-${point.label}`} className="min-w-0">
+                  <p className="font-display text-xl font-semibold text-accent">{point.value}</p>
+                  <p className="break-words text-xs leading-4 text-muted-foreground">{point.label}</p>
+                </div>
+              ))}
+            </div>
+          ) : null}
           <div className="flex flex-wrap gap-2">
             {caseStudy.technologies.slice(0, 5).map((technology) => (
               <Badge key={technology} variant="outline">

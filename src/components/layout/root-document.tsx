@@ -36,7 +36,7 @@ export function RootDocument({ locale, children }: RootDocumentProps) {
       <body
         className={`${displayFont.variable} ${bodyFont.variable} ${monoFont.variable} font-body`}
       >
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
           <a
             href="#main-content"
             className="sr-only rounded-md bg-background px-4 py-3 text-foreground focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:ring-2 focus:ring-ring focus:ring-offset-2"

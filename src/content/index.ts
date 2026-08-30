@@ -1,6 +1,6 @@
 import { englishContent } from "./en"
 import { frenchContent } from "./fr"
-import type { Locale, PortfolioContent } from "./types"
+import type { CareerRole, Locale, PortfolioContent } from "./types"
 
 export type * from "./types"
 
@@ -11,4 +11,15 @@ export const contentByLocale = {
 
 export function getContent(locale: Locale): PortfolioContent {
   return contentByLocale[locale]
+}
+
+export function getCareerRoles(content: PortfolioContent): CareerRole[] {
+  return content.experience.flatMap((group) =>
+    group.roles.map((role) => ({
+      ...role,
+      organisation: group.organisation,
+      organisationDetail: group.organisationDetail,
+      location: group.location,
+    })),
+  )
 }

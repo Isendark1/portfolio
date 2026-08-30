@@ -7,12 +7,12 @@ import { WorkPage } from "@/components/pages/work-page"
 import { getContent } from "@/content"
 
 describe("work page", () => {
-  it("renders five production case studies before Labs", () => {
+  it("renders all contextual case studies before Labs", () => {
     const content = getContent("en")
     render(<WorkPage locale="en" content={content} />)
 
     const titles = content.caseStudies.map(({ title }) => title)
-    expect(titles).toHaveLength(5)
+    expect(titles).toHaveLength(10)
 
     const body = document.body.textContent ?? ""
     let cursor = 0

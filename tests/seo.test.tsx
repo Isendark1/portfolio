@@ -71,7 +71,6 @@ describe("SEO", () => {
       const source = readFileSync(file, "utf8")
       expect(source, file).not.toMatch("dangerouslySetInnerHTML")
       expect(source, file).not.toMatch("mode: 'no-cors'")
-      expect(source, file).not.toMatch("50+")
       expect(source, file).not.toMatch(/🚀|🏦|🏥|🔬/)
     }
   })

@@ -24,7 +24,7 @@ export function HeroSystemMap({
       <figcaption className="mb-5 max-w-2xl text-sm leading-6 text-muted-foreground">
         {labels.summary}
       </figcaption>
-      <div className="relative grid gap-3 lg:grid-cols-[1fr_1.15fr_1fr] lg:items-stretch">
+      <div className="relative flex flex-col gap-3">
         <section className="flex flex-col gap-5 rounded-lg border border-border bg-background p-5">
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
             01
@@ -39,10 +39,7 @@ export function HeroSystemMap({
           ) : null}
         </section>
 
-        <div
-          aria-hidden="true"
-          className="absolute left-1/3 top-1/2 hidden h-px w-1/3 bg-border lg:block"
-        />
+        <div aria-hidden="true" className="mx-auto h-5 w-px bg-border" />
 
         <section className="relative flex flex-col gap-5 rounded-lg border border-accent bg-background p-5">
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-accent">
@@ -63,7 +60,7 @@ export function HeroSystemMap({
             03
           </p>
           <h3 className="font-display text-lg font-semibold">{labels.impact}</h3>
-          <ul className="grid grid-cols-2 gap-4">
+          <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4">
             {metrics.slice(0, 4).map((metric) => (
               <li key={metric.id} className="flex flex-col gap-1">
                 <span className="font-mono text-lg font-medium text-accent">

@@ -1,4 +1,49 @@
-import type { PortfolioContent } from "./types"
+import type { ExperienceGroup, ExperienceRole, PortfolioContent } from "./types"
+
+type LegacyFrenchRole = Omit<ExperienceRole, "proofPoints"> & {
+  company: string
+  companyDetail?: string
+  location: string
+  proofPoints?: ExperienceRole["proofPoints"]
+}
+
+function groupFrenchExperience(roles: LegacyFrenchRole[]): ExperienceGroup[] {
+  const evidence: Record<string, ExperienceRole["proofPoints"]> = {
+    "opteamis-data-ai-lead": [{ value: "6", label: "produits IA" }, { value: "30 k€", label: "économie annuelle estimée" }, { value: "50+", label: "KPIs alignés" }],
+    "opteamis-data-ai-engineer": [{ value: "200K+", label: "CV indexés" }, { value: "170+", label: "tools MCP" }, { value: "300+", label: "tables industrialisées" }],
+    "freelance-ai-engineer": [{ value: "2", label: "missions client" }, { value: "40+", label: "indicateurs MAIF" }],
+    "societe-generale-data-analytics-engineer": [{ value: "7", label: "filières" }, { value: "21", label: "centres de services" }],
+    "etis-ai-engineer": [{ value: "97 %", label: "précision" }, { value: "43/s", label: "images traitées" }, { value: "3×", label: "latence réduite" }],
+    "taza-data-analytics-engineer": [{ value: "300", label: "agents couverts" }],
+  }
+  const metadata: Record<string, Pick<ExperienceGroup, "id" | "organisation" | "organisationDetail" | "location" | "kind">> = {
+    Opteamis: { id: "opteamis", organisation: "Opteamis", organisationDetail: "Startup French Tech 120", location: "Paris, France", kind: "organisation" },
+    "CHU Metz et MAIF Assurance": { id: "freelance", organisation: "Freelance", organisationDetail: "Ingénierie Data & IA indépendante", location: "Paris, France", kind: "freelance" },
+    "Société Générale": { id: "societe-generale", organisation: "Société Générale", location: "Paris, France", kind: "organisation" },
+    "ETIS Lab": { id: "etis-lab", organisation: "ETIS Lab", organisationDetail: "Laboratoire de recherche ENSEA", location: "Paris, France", kind: "organisation" },
+    "Préfecture de Taza": { id: "taza-prefecture", organisation: "Préfecture de Taza", location: "Taza, Maroc", kind: "organisation" },
+  }
+  const grouped = new Map<string, ExperienceGroup>()
+  for (const role of roles) {
+    const info = metadata[role.company]
+    if (!info) continue
+    const { company: _company, companyDetail: _companyDetail, ...base } = role
+    const normalized: ExperienceRole = {
+      ...base,
+      proofPoints: role.proofPoints ?? evidence[role.id] ?? [],
+    }
+    const group = grouped.get(info.id) ?? { ...info, engagements: [], roles: [] }
+    group.roles.push(normalized)
+    if (info.id === "freelance" && group.engagements.length === 0) {
+      group.engagements = [
+        { id: "chu-metz", client: "CHU Metz", location: "Paris, France", summary: "Socle cloud et IA sécurisé pour l’exploration des données de santé.", proofPoints: [{ value: "GCP", label: "gouvernance configurée" }], achievements: [], technologies: ["GCP", "Qdrant", "Microsoft Fabric"] },
+        { id: "maif-insurance", client: "MAIF Assurance", location: "Paris, France", logo: { src: "/brands/maif.svg", alt: "Logo MAIF", shape: "square" }, summary: "Workflow trimestriel automatisé pour l’analytics assurance.", proofPoints: [{ value: "40+", label: "indicateurs techniques" }], achievements: [], technologies: ["VBA", "Power BI"] },
+      ]
+    }
+    grouped.set(info.id, group)
+  }
+  return Array.from(grouped.values())
+}
 
 export const frenchContent = {
   meta: {
@@ -12,7 +57,6 @@ export const frenchContent = {
     openMenuLabel: "Ouvrir le menu",
     closeMenuLabel: "Fermer le menu",
     themeLabels: {
-      useSystem: "Utiliser le thème du système",
       useLight: "Utiliser le thème clair",
       useDark: "Utiliser le thème sombre",
     },
@@ -77,6 +121,7 @@ export const frenchContent = {
   caseStudies: [
     {
       id: "ai-staffing-platform",
+      contextId: "opteamis",
       title: "Plateforme IA de staffing et portefeuille produits",
       context:
         "Opteamis avait besoin d’un socle de production commun pour ses produits IA internes et ses agents destinés aux clients.",
@@ -95,6 +140,11 @@ export const frenchContent = {
         "Un portefeuille de six produits IA piloté par une roadmap partagée.",
         "Une plateforme conçue pour cataloguer et commercialiser les produits et agents IA internes.",
       ],
+      proofPoints: [
+        { value: "6", label: "produits IA" },
+        { value: "30 k€", label: "économie annuelle estimée" },
+        { value: "50+", label: "KPIs alignés" },
+      ],
       technologies: [
         "Vertex AI",
         "BigQuery",
@@ -107,6 +157,7 @@ export const frenchContent = {
     },
     {
       id: "talent-search-matching",
+      contextId: "opteamis",
       title: "Talent Search et matching profils–missions",
       context:
         "Les équipes de staffing devaient accéder plus vite et plus précisément à un volume important de candidats et d’opportunités.",
@@ -126,12 +177,18 @@ export const frenchContent = {
         "Remplacement d’un SaaS à 12 k€ par mois par une infrastructure interne à moins de 1 k€ par an.",
         "80 % de précision selon la mesure métier définie pour RatePricer.",
       ],
+      proofPoints: [
+        { value: "200K+", label: "CV indexés" },
+        { value: "10K", label: "opportunités rapprochées" },
+        { value: "80 %", label: "précision RatePricer" },
+      ],
       technologies: ["Qwen-3", "Pinecone", "FastAPI", "PCA", "CatBoost", "LightGBM"],
       featured: true,
     },
     {
       id: "mcp-assistant",
-      title: "Assistant métier MCP",
+      contextId: "opteamis",
+      title: "Assistant métier (MCP)",
       context:
         "Les équipes métiers avaient besoin d’interroger les datamarts et d’utiliser les APIs opérationnelles en langage naturel.",
       challenge:
@@ -145,11 +202,13 @@ export const frenchContent = {
         "Couverture de parcours de création, recherche et analyse opérationnelle.",
       ],
       outcomes: ["Plus de 170 tools accessibles depuis une interface conversationnelle unique."],
+      proofPoints: [{ value: "170+", label: "tools MCP" }],
       technologies: ["FastMCP", "Python", "APIs internes", "BigQuery", "LLMs"],
       featured: true,
     },
     {
       id: "cloud-data-platform",
+      contextId: "opteamis",
       title: "Plateforme data cloud et semantic layer",
       context:
         "Les équipes Sales, Marketing, Operations et les grands comptes s’appuyaient sur des données opérationnelles fragmentées.",
@@ -168,11 +227,16 @@ export const frenchContent = {
         "Plus de 300 tables industrialisées.",
         "Des dashboards utilisés pour piloter notamment AXA, EDF, Hermès et Manpower.",
       ],
+      proofPoints: [
+        { value: "300+", label: "tables industrialisées" },
+        { value: "50+", label: "KPIs alignés" },
+      ],
       technologies: ["Airbyte", "dbt", "BigQuery", "GCS", "Looker", "Google Cloud"],
       featured: false,
     },
     {
       id: "document-intelligence",
+      contextId: "opteamis",
       title: "CV Parser LLM et intelligence documentaire",
       context:
         "Les parcours de staffing et d’onboarding dépendaient d’un parsing externe et d’extractions documentaires manuelles.",
@@ -190,7 +254,78 @@ export const frenchContent = {
         "Précision d’extraction améliorée par rapport à l’ancienne solution ATS.",
         "Remplacement d’un SaaS externe et économie estimée à 30 k€ par an.",
       ],
+      proofPoints: [{ value: "30 k€", label: "économie annuelle estimée" }],
       technologies: ["LLMs", "Google Document AI", "Vision AI", "Pydantic", "FastAPI"],
+      featured: false,
+    },
+    {
+      id: "chu-metz-ai-foundation",
+      contextId: "freelance",
+      title: "Socle cloud et IA du CHU Metz",
+      context: "L’équipe data de l’hôpital avait besoin d’un socle sécurisé pour l’analytics cloud et l’exploration en langage naturel.",
+      challenge: "Aligner architecture cible, gouvernance et accès IA entre GCP, Microsoft Fabric et les données métiers.",
+      role: "Travail direct avec le Head of Data sur l’architecture, les priorités, l’IAM, le MFA et les premiers cas d’usage sémantiques.",
+      solution: "Configuration du tenant GCP, déploiement d’Azure Data Factory et Microsoft Fabric, puis construction d’un chatbot Qdrant basé sur les embeddings OpenAI.",
+      highlights: ["Activation de Power BI Copilot et de dashboards pilotés par des prompts en langage naturel.", "Mise en place des rôles IAM, du MFA et de la recherche vectorielle sur les données métiers."],
+      outcomes: ["Un socle cloud et IA sécurisé, prêt pour l’exploration data par les équipes métiers."],
+      proofPoints: [{ value: "GCP", label: "gouvernance configurée" }, { value: "Qdrant", label: "accès sémantique" }],
+      technologies: ["GCP", "Azure Data Factory", "Microsoft Fabric", "Qdrant", "OpenAI", "Power BI"],
+      featured: false,
+    },
+    {
+      id: "maif-insurance-analytics",
+      contextId: "freelance",
+      title: "Workflow analytics assurance MAIF",
+      context: "La MAIF devait intégrer, nettoyer et comparer les données trimestrielles de plusieurs secteurs d’assurance.",
+      challenge: "Remplacer le travail manuel sur tableur par un dataset harmonisé et un reporting fiable des indicateurs techniques.",
+      role: "Automatisation de l’intégration et du nettoyage trimestriels, puis consolidation des indicateurs dans Power BI.",
+      solution: "Connexion de macros VBA, harmonisation des données Automobile, Construction et IRD, et création du reporting par secteur et réseau.",
+      highlights: ["Standardisation des comparaisons trimestrielles sur trois secteurs.", "Consolidation des provisions et résultats techniques par secteur et réseau de distribution."],
+      outcomes: ["Une vue Power BI couvrant plus de 40 indicateurs techniques."],
+      proofPoints: [{ value: "40+", label: "indicateurs techniques" }, { value: "3", label: "secteurs d’assurance" }],
+      technologies: ["VBA", "Power BI", "Nettoyage data", "Intégration data"],
+      featured: false,
+    },
+    {
+      id: "societe-generale-performance-data",
+      contextId: "societe-generale",
+      title: "Produits data de performance — Société Générale",
+      context: "Les équipes de performance avaient besoin de produits data et de définitions KPI cohérentes dans une organisation bancaire étendue.",
+      challenge: "Automatiser le reporting et fiabiliser les ratios de productivité, le suivi crédit et les indicateurs stratégiques.",
+      role: "Conception de pipelines dbt, modèles de productivité et datamarts métiers, avec accompagnement des analystes et équipes reporting.",
+      solution: "Construction de transformations BigQuery/GCP, automatisation des dashboards MicroStrategy et Power BI, et alignement des KPIs.",
+      highlights: ["Modélisation des ratios OPE, OPP, FIP et FPE.", "Mise en place des indicateurs SUCC et FTI et de datamarts de suivi crédit."],
+      outcomes: ["Le reporting de performance couvrait sept filières et 21 centres de services."],
+      proofPoints: [{ value: "7", label: "filières" }, { value: "21", label: "centres de services" }],
+      technologies: ["dbt", "BigQuery", "GCP", "MicroStrategy", "Power BI", "SQL"],
+      featured: false,
+    },
+    {
+      id: "etis-fpga-inference",
+      contextId: "etis-lab",
+      title: "Optimisation d’inférence FPGA — ETIS Lab",
+      context: "Le projet de recherche étudiait le passage de modèles de vision de prototypes logiciels à une inférence matérielle efficace.",
+      challenge: "Préserver la précision tout en réduisant la latence et en augmentant le débit sur une cible FPGA.",
+      role: "Développement de CNN et de LeNet-5, pipeline de traitement d’image, portage et optimisation HLS.",
+      solution: "Combinaison d’expérimentations PyTorch/TensorFlow, de C++ et de déploiement FPGA avec benchmark face à la version logicielle.",
+      highlights: ["Reconnaissance de chiffres, classification et segmentation.", "Mesure des implémentations software et FPGA sur des charges comparables."],
+      outcomes: ["97 % de précision, 43 images par seconde et latence réduite d’un facteur trois."],
+      proofPoints: [{ value: "97 %", label: "précision" }, { value: "43/s", label: "images traitées" }, { value: "3×", label: "latence réduite" }],
+      technologies: ["PyTorch", "TensorFlow", "C++", "FPGA", "HLS", "Computer Vision"],
+      featured: false,
+    },
+    {
+      id: "taza-hr-analytics",
+      contextId: "taza-prefecture",
+      title: "Automatisation du reporting RH — Taza",
+      context: "La Préfecture de Taza devait disposer d’indicateurs RH à jour sans répéter les collectes et mises à jour manuelles.",
+      challenge: "Relier collecte, nettoyage, calcul des KPIs et rafraîchissement des dashboards dans un workflow fiable.",
+      role: "Construction du pipeline Python, SQL et Cloud Run et conception des vues Power BI utilisées par les équipes RH.",
+      solution: "Intégration des webhooks Typeform, préparation automatisée des données et rafraîchissement des indicateurs RH.",
+      highlights: ["Conception de dashboards démographiques à rafraîchissement dynamique.", "Calcul des moyennes et scores par équipe via des pipelines Python réutilisables."],
+      outcomes: ["Reporting RH automatisé pour environ 300 agents."],
+      proofPoints: [{ value: "300", label: "agents couverts" }],
+      technologies: ["Python", "SQL", "Typeform", "Cloud Run", "Power BI"],
       featured: false,
     },
   ],
@@ -216,7 +351,14 @@ export const frenchContent = {
       source: "LinkedIn",
     },
   ],
-  experience: [
+  professionalContexts: [
+    { id: "opteamis", name: "Opteamis", detail: "Startup French Tech 120", period: "Mars 2025 — Aujourd’hui", summary: "Un portefeuille Data & IA en production, des produits staffing aux plateformes internes et systèmes clients.", logo: { src: "/opteamis.png", alt: "Logo Opteamis", shape: "square" }, caseStudyIds: ["ai-staffing-platform", "talent-search-matching", "mcp-assistant", "cloud-data-platform", "document-intelligence"], compact: false },
+    { id: "freelance", name: "Freelance", detail: "Ingénierie Data & IA indépendante", period: "Septembre 2024 — Février 2025", summary: "Fondations cloud, IA et analytics livrées pour des missions santé et assurance.", logo: { src: "/freelance.png", alt: "Illustration freelance", shape: "square" }, caseStudyIds: ["chu-metz-ai-foundation", "maif-insurance-analytics"], compact: false },
+    { id: "societe-generale", name: "Société Générale", period: "Mars 2024 — Septembre 2024", summary: "Produits data de performance et gouvernance des KPIs dans une organisation bancaire majeure.", logo: { src: "/brands/societe-generale.png", alt: "Logo Société Générale", shape: "wordmark" }, caseStudyIds: ["societe-generale-performance-data"], compact: false },
+    { id: "etis-lab", name: "ETIS Lab", detail: "Laboratoire de recherche ENSEA", period: "Juin 2023 — Septembre 2023", summary: "Optimisation de modèles de vision pour l’inférence software et FPGA.", logo: { src: "/etis.png", alt: "Logo ETIS Lab", shape: "wordmark" }, caseStudyIds: ["etis-fpga-inference"], compact: false },
+    { id: "taza-prefecture", name: "Préfecture de Taza", period: "Juin 2022 — Septembre 2022", summary: "Automatisation de la collecte RH et du reporting.", caseStudyIds: ["taza-hr-analytics"], compact: true },
+  ],
+  experience: groupFrenchExperience([
     {
       id: "opteamis-data-ai-lead",
       title: "Data & AI Lead",
@@ -420,7 +562,7 @@ export const frenchContent = {
       ],
       technologies: ["Python", "SQL", "Typeform", "Cloud Run", "Power BI"],
     },
-  ],
+  ]),
   capabilities: [
     {
       id: "ai-products",
@@ -470,6 +612,7 @@ export const frenchContent = {
       id: "engineering-enseirb",
       degree: "Diplôme d’ingénieur en traitement d’images et de signal",
       institution: "ENSEIRB-MATMECA — Bordeaux INP",
+      logo: { src: "/education/enseirb.png", alt: "Logo ENSEIRB-MATMECA", shape: "wordmark" },
       period: "2021 — 2024",
       summary:
         "Cursus d’ingénieur couvrant mathématiques appliquées, informatique, traitement du signal et Machine Learning.",
@@ -487,6 +630,7 @@ export const frenchContent = {
       id: "master-erds",
       degree: "Master ERDS — Economic Risks and Data Science, double diplomation",
       institution: "Université de Bordeaux — Bordeaux INP",
+      logo: { src: "/education/enseirb.png", alt: "Logo Bordeaux INP", shape: "wordmark" },
       period: "2023 — 2024",
       summary:
         "Spécialisation Data Science appliquée aux risques économiques, à l’économétrie et aux modèles de grande dimension.",
@@ -504,6 +648,7 @@ export const frenchContent = {
       id: "cpge-moulay-idriss",
       degree: "CPGE — Mathématiques et Physique (MPSI/MP*)",
       institution: "Lycée Moulay Idriss",
+      logo: { src: "/education/mlyidriss.jpeg", alt: "Logo Lycée Moulay Idriss", shape: "square" },
       period: "2019 — 2021",
       summary:
         "Formation intensive en mathématiques et physique préparant aux concours des écoles d’ingénieurs françaises.",
@@ -530,7 +675,6 @@ export const frenchContent = {
       category: "IA & LLMs",
       issuer: "Hugging Face",
       date: "Date non précisée",
-      credentialUrl: "https://huggingface.co/learn/llm-course/chapter3/7?fw=pt",
     },
     {
       id: "hf-llm-fundamentals",
@@ -538,7 +682,6 @@ export const frenchContent = {
       category: "IA & LLMs",
       issuer: "Hugging Face",
       date: "Date non précisée",
-      credentialUrl: "https://huggingface.co/learn/llm-course/chapter1/11?fw=pt",
     },
     {
       id: "hf-mcp",

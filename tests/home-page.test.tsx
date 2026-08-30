@@ -35,14 +35,14 @@ describe("homepage hierarchy", () => {
     expect(screen.getAllByRole("link", { name: "Discuter d’un projet" }).length).toBeGreaterThanOrEqual(1)
   })
 
-  it("shows all four evidence metrics and omits unsupported 50+ claims", () => {
+  it("shows evidence metrics and verified impact proof points", () => {
     renderHome("en")
 
     expect(screen.getAllByText("6").length).toBeGreaterThanOrEqual(1)
     expect(screen.getAllByText("200K+").length).toBeGreaterThanOrEqual(1)
     expect(screen.getAllByText("170+").length).toBeGreaterThanOrEqual(1)
     expect(screen.getAllByText("300+").length).toBeGreaterThanOrEqual(1)
-    expect(screen.queryByText("50+")).not.toBeInTheDocument()
+    expect(screen.getAllByText("50+").length).toBeGreaterThanOrEqual(1)
   })
 
   it("features three selected case studies", () => {

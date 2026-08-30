@@ -28,7 +28,7 @@ export function buildPersonJsonLd({ locale, profile, languages }: PersonJsonLdPr
 
 export function PersonJsonLd(props: PersonJsonLdProps) {
   return (
-    <script type="application/ld+json">
+    <script type="application/ld+json" suppressHydrationWarning>
       {JSON.stringify(buildPersonJsonLd(props))}
     </script>
   )

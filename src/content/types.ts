@@ -11,7 +11,6 @@ export type NavigationContent = {
   openMenuLabel: string
   closeMenuLabel: string
   themeLabels: {
-    useSystem: string
     useLight: string
     useDark: string
   }
@@ -51,6 +50,7 @@ export type Metric = {
 
 export type CaseStudy = {
   id: string
+  contextId: string
   title: string
   context: string
   challenge: string
@@ -58,6 +58,7 @@ export type CaseStudy = {
   solution: string
   highlights: string[]
   outcomes: string[]
+  proofPoints: ProofPoint[]
   technologies: string[]
   featured: boolean
 }
@@ -76,20 +77,68 @@ export type DetailGroup = {
   items: string[]
 }
 
-export type Experience = {
+export type BrandMark = {
+  src: string
+  alt: string
+  shape: "square" | "wordmark"
+}
+
+export type ProofPoint = {
+  value: string
+  label: string
+}
+
+export type ExperienceRole = {
   id: string
   title: string
-  company: string
-  companyDetail?: string
-  location: string
   period: string
   startDate: string
   endDate?: string
   description: string
   summary: string
+  proofPoints: ProofPoint[]
   achievements: string[]
   details: DetailGroup[]
   technologies: string[]
+}
+
+export type ClientEngagement = {
+  id: string
+  client: string
+  location: string
+  logo?: BrandMark
+  summary: string
+  proofPoints: ProofPoint[]
+  achievements: string[]
+  technologies: string[]
+}
+
+export type ExperienceGroup = {
+  id: string
+  organisation: string
+  organisationDetail?: string
+  location: string
+  logo?: BrandMark
+  kind: "organisation" | "freelance"
+  roles: ExperienceRole[]
+  engagements: ClientEngagement[]
+}
+
+export type CareerRole = ExperienceRole & {
+  organisation: string
+  organisationDetail?: string
+  location: string
+}
+
+export type ProfessionalContext = {
+  id: string
+  name: string
+  detail?: string
+  period: string
+  summary: string
+  logo?: BrandMark
+  caseStudyIds: string[]
+  compact: boolean
 }
 
 export type Capability = {
@@ -106,6 +155,7 @@ export type Education = {
   period: string
   summary: string
   coursework: string[]
+  logo?: BrandMark
 }
 
 export type Certification = {
@@ -203,8 +253,9 @@ export type PortfolioContent = {
   metrics: Metric[]
   caseStudies: CaseStudy[]
   testimonials: Testimonial[]
-  experience: Experience[]
   capabilities: Capability[]
+  experience: ExperienceGroup[]
+  professionalContexts: ProfessionalContext[]
   education: Education[]
   certifications: Certification[]
   articles: Article[]

@@ -1,6 +1,6 @@
 "use client"
 
-import { MonitorIcon, MoonIcon, SunIcon } from "lucide-react"
+import { MoonIcon, SunIcon } from "lucide-react"
 import { useTheme } from "next-themes"
 
 import type { NavigationContent } from "@/content"
@@ -11,45 +11,17 @@ type ThemeToggleProps = {
 }
 
 export function ThemeToggle({ labels }: ThemeToggleProps) {
-  const { setTheme, theme = "system" } = useTheme()
-
-  if (theme === "light") {
-    return (
-      <Button
-        type="button"
-        variant="ghost"
-        size="icon"
-        aria-label={labels.useDark}
-        onClick={() => setTheme("dark")}
-      >
-        <MoonIcon />
-      </Button>
-    )
-  }
-
-  if (theme === "dark") {
-    return (
-      <Button
-        type="button"
-        variant="ghost"
-        size="icon"
-        aria-label={labels.useSystem}
-        onClick={() => setTheme("system")}
-      >
-        <MonitorIcon />
-      </Button>
-    )
-  }
-
+  const { setTheme, theme = "dark" } = useTheme()
+  const isLight = theme === "light"
   return (
     <Button
       type="button"
       variant="ghost"
       size="icon"
-      aria-label={labels.useLight}
-      onClick={() => setTheme("light")}
+      aria-label={isLight ? labels.useDark : labels.useLight}
+      onClick={() => setTheme(isLight ? "dark" : "light")}
     >
-      <SunIcon />
+      {isLight ? <MoonIcon /> : <SunIcon />}
     </Button>
   )
 }

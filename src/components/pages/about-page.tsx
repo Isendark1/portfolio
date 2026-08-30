@@ -1,3 +1,4 @@
+import Image from "next/image"
 import type { Locale, PortfolioContent } from "@/content"
 import {
   Accordion,
@@ -103,8 +104,10 @@ export function AboutPage({ content }: AboutPageProps) {
                 {item.period}
               </p>
               <div className="flex flex-col gap-3 lg:col-span-9">
-                <h3 className="font-display text-xl font-semibold">{item.degree}</h3>
-                <p>{item.institution}</p>
+                <div className="flex items-start gap-4">
+                  {item.logo ? <span className="grid size-12 shrink-0 place-items-center rounded-lg border border-border bg-white p-2"><Image src={item.logo.src} alt={item.logo.alt} width={40} height={40} className="max-h-8 w-auto object-contain" /></span> : null}
+                  <div><h3 className="font-display text-xl font-semibold">{item.degree}</h3><p className="mt-1">{item.institution}</p></div>
+                </div>
                 <p className="leading-7 text-muted-foreground">{item.summary}</p>
                 <Accordion>
                   <AccordionItem value={item.id}>
@@ -157,9 +160,7 @@ export function AboutPage({ content }: AboutPageProps) {
                       {certification.issuer}
                       {certification.credentialId ? ` · ${certification.credentialId}` : ""}
                     </p>
-                    <p className="font-mono text-xs text-muted-foreground/80">
-                      {certification.date}
-                    </p>
+                    {certification.date && !certification.date.toLowerCase().includes("not listed") && !certification.date.toLowerCase().includes("non précisée") ? <p className="font-mono text-xs text-muted-foreground/80">{certification.date}</p> : null}
                   </li>
                 ))}
               </ul>

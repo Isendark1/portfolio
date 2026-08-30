@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="LinkedIn Learning">
+  <rect width="64" height="64" rx="12" fill="#0A66C2"/>
+  <rect x="18" y="24" width="8" height="22" rx="1" fill="#fff"/>
+  <circle cx="22" cy="18" r="4" fill="#fff"/>
+  <path d="M34 46V34c0-4 2.5-6 5.8-6 3.1 0 4.7 1.8 4.7 5.5V46h7.5V33.2c0-7.2-3.8-10.5-9-10.5-4.2 0-6.4 2.3-7.5 4h-.3V24H34v22z" fill="#fff"/>
+</svg>
